@@ -8016,6 +8016,32 @@ const DEALER_AREAS = [
   { id: 'motorcycles', label: 'MOTORCYCLES', stand: { x: 0.545, y: 0.62 }, zone: { x: 0.56, y: 0.35, w: 0.39, h: 0.40 } },
   { id: 'sales', label: 'SALES', stand: { x: 0.63, y: 0.82 }, zone: { x: 0.66, y: 0.72, w: 0.34, h: 0.28 } },
 ];
+/* DEALERARRIVE1_E03_SCENE_BIKE_ZONES: the motorcycles in
+ * the scene picture are ONE grouped platform stand (the
+ * shipped motorcycles area, E02 areas), not individually
+ * positioned bikes in code. The picture shows five
+ * motorcycles in a row on that platform, receding from the
+ * front (bottom-right, nearest the viewer) to the back.
+ * These five tap bands split the shipped motorcycles zone
+ * by depth, front to back, and map in that order onto the
+ * first five entries of the shipped BIKES table -- the
+ * same order the sales list below the scene presents
+ * them. A band tap is the shipped motorcycles zone tap
+ * (walk to the stand, routine cancels) plus the info
+ * panel for that band's bike (E04/E06/E07/E08); it never
+ * buys anything. The other five BIKES entries are not
+ * drawn individually in the picture and stay reachable
+ * through the sales list below, unchanged. Bands are
+ * fractions of the scene inside the shipped motorcycles
+ * zone (x 0.56-0.95, y 0.35-0.75) and stop at y 0.72 so
+ * they never cover the sales desk zone (y 0.72-1.00). */
+const DEALER_SCENE_BIKE_ZONES = [
+  { bikeIndex: 0, zone: { x: 0.56, y: 0.60, w: 0.39, h: 0.12 } },
+  { bikeIndex: 1, zone: { x: 0.56, y: 0.53, w: 0.39, h: 0.07 } },
+  { bikeIndex: 2, zone: { x: 0.56, y: 0.47, w: 0.39, h: 0.06 } },
+  { bikeIndex: 3, zone: { x: 0.56, y: 0.42, w: 0.39, h: 0.05 } },
+  { bikeIndex: 4, zone: { x: 0.56, y: 0.35, w: 0.39, h: 0.07 } },
+];
 /* INTERIORS_INTERIORS1_DEALER_E03_FLOOR_GRAPH: the
  * routed walk's map of the artwork's open floor.
  * Nodes are the standing points (home + the area
@@ -8033,6 +8059,7 @@ const DEALER_AREAS = [
  * over the edges; it is pure and persists nothing. */
 const DEALER_FLOOR_NODES = {
   home: { x: 0.52, y: 0.93 },
+  entrance: { x: 0.535, y: 0.46 }, /* DEALERARRIVE1_E01_ENTRANCE_NODE: the scene's entrance stand -- the head of the centre aisle, the first open floor inside the picture's glass entrance doors (back wall, centre). The doors' own floor point is covered by the parked pickup in the art, and the aisle (x 0.535) is the walkway those doors open onto: cars on the left, motorcycles on the right, exactly the arrival Zabby described. A floor-graph node like every other stand; nothing persisted. */
   cars: { x: 0.47, y: 0.62 },
   motorcycles: { x: 0.545, y: 0.62 },
   sales: { x: 0.63, y: 0.82 },
@@ -8045,6 +8072,7 @@ const DEALER_FLOOR_EDGES = [
   ['cars', 'aisleMid'], ['motorcycles', 'aisleMid'], ['aisleMid', 'aisleTop'],
   ['aisleMid', 'aisleLow'], ['aisleLow', 'sales'], ['aisleLow', 'homeLane'],
   ['homeLane', 'home'],
+  ['aisleTop', 'entrance'], /* DEALERARRIVE1_E02_ENTRANCE_EDGE: the entrance joins the graph by ONE edge, appended LAST, to the aisle's top node -- the aisle is the entrance walkway. The entrance is a leaf (degree 1), so no route between shipped nodes can pass through it, and because the edge is appended after every shipped edge, the shipped breadth-first search finds every shipped route exactly as before. */
 ];
 function dealerFloorRoute(fromId, toId) {
   if (fromId === toId) return [fromId];
@@ -8106,7 +8134,7 @@ function DealershipScene({ reduceMotion }) {
   const pos = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current;
   const posNowRef = useRef(null);
   const walkRef = useRef(null);
-  const nodeRef = useRef('home'); /* INTERIORS_INTERIORS1_DEALER_E05_ROUTE_STATE: the floor-graph node the figure last reached, and the edge it is walking now (the E03 pattern). */
+  const nodeRef = useRef('entrance'); /* INTERIORS_INTERIORS1_DEALER_E05_ROUTE_STATE: the floor-graph node the figure last reached, and the edge it is walking now (the E03 pattern). */ /* DEALERARRIVE1_E05_ENTRANCE_SPAWN: the route state starts on the entrance node (E01), so on every mount the figure's first rest position is the entrance at the head of the aisle -- cars and Harleys in front of him -- instead of the old home rest position down the aisle. Every entry path (city tap, bus arrival auto-open, GO TO list) mounts this scene fresh, so every arrival lands him at the entrance. */
   const edgeRef = useRef(null);
   /* INTERIORS_INTERIORS1_DEALER_E05_REST_FIGURE: the
    * BANKART1F2 construction, mandatory in every
@@ -8129,7 +8157,7 @@ function DealershipScene({ reduceMotion }) {
    * leg lands, the completion callback records the
    * node as the rest node and hands the figure back to
    * the plain View. */
-  const [restNode, setRestNode] = useState('home');
+  const [restNode, setRestNode] = useState('entrance'); /* DEALERARRIVE1_E06_ENTRANCE_REST: the rest state starts on the entrance node too (E01/E05) -- the first frame the scene has a size, the person is standing at the entrance, the E05 rest-figure construction unchanged. */
   const [walking, setWalking] = useState(false);
   const stepPhase = useRef(new Animated.Value(0)).current; /* PEOPLE_PEOPLE1_E11_STEP_DRIVE: the figure's step phase and facing, driven by the walk below (E11 in the step function) and read by the figure (E02). */
   const facingRef = useRef(1);
@@ -8137,16 +8165,17 @@ function DealershipScene({ reduceMotion }) {
   const restPt = { x: DEALER_FLOOR_NODES[restNode].x * sceneW, y: DEALER_FLOOR_NODES[restNode].y * sceneH };
   const restScale = peoplePerspScale(sceneH > 0 ? restPt.y / sceneH : 0.9); /* PEOPLE_PEOPLE1_E13_REST_SCALE: the rest figure's E01 perspective scale at its node's depth -- the same value the walking figure's interpolation reaches at this node, so the handoff between them never pops. */
   const [tapTick, setTapTick] = useState(0); /* IDLEWORK1_E04_DEALER_TAPTICK: bumped by every zone tap (E06), so the idle brain (E05) re-runs and re-arms its clock even when the tap changed nothing else -- a tap on the stand he already occupies starts no walk, and without this the tap would never restart the clock. */
+  const [sceneBikeId, setSceneBikeId] = useState(null); /* DEALERARRIVE1_E04_SCENE_BIKE_STATE: the bike whose info panel (E08) is open under the scene -- set only by a scene bike-band tap (E06), read only through the panel data line (E07) and the panel render (E08), cleared by the panel's CLOSE button. Scene-local UI state: never persisted, no save field, and no purchase path reads it. Declared with the scene's other state, above the driver effect and above every read. */
   const idleRef = useRef({ phase: 'off', step: 0, target: null, idleTimer: null, dwellTimer: null }); /* IDLEWORK1_E04_DEALER_IDLE_REF: the idle routine's whole state (E05): phase 'off' (manual control, the idle clock arming), 'walk' (a routine step is walking to target) or 'dwell' (paused at a step's target); step indexes DEALER_IDLE_STEPS (E01); the two timer handles are the in-flight Animated.delay clocks, stopped by any cancel and by the unmount cleanup. Scene-local, never persisted. Declared with the scene's other state, above the driver effect and above the machinery that reads it. */
   React.useEffect(() => {
     if (sceneW === 0) return undefined;
-    const targetId = area || 'home';
+    const targetId = area || 'entrance'; /* DEALERARRIVE1_E07_ENTRANCE_TARGET: with no area tapped the driver's target is the entrance (E01), not home -- so the opening snap below and any return to the untapped state land on the entrance. A tapped area still targets its own stand exactly as shipped, and the idle routine's home step still targets 'home' through its own setArea call, untouched. */
     const nodePx = (id) => ({ x: DEALER_FLOOR_NODES[id].x * sceneW, y: DEALER_FLOOR_NODES[id].y * sceneH });
     if (posNowRef.current === null) {
-      posNowRef.current = nodePx('home');
+      posNowRef.current = nodePx('entrance');
       pos.setValue(posNowRef.current);
-      nodeRef.current = 'home';
-      setRestNode('home');
+      nodeRef.current = 'entrance';
+      setRestNode('entrance');
       setWalking(false);
     }
     if (walkRef.current) { walkRef.current.stop(); walkRef.current = null; }
@@ -8279,6 +8308,7 @@ function DealershipScene({ reduceMotion }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [walking, restNode, tapTick, sceneW, sceneH, reduceMotion]);
   React.useEffect(() => () => { const idleState = idleRef.current; if (idleState.idleTimer) idleState.idleTimer.stop(); if (idleState.dwellTimer) idleState.dwellTimer.stop(); }, []); /* IDLEWORK1_E05_DEALER_IDLE_CLEANUP: leaving the dealership kills every routine clock; the shipped unmount effect above stops the walk itself. */
+  const sceneBike = sceneBikeId ? BIKES.find((b) => b.id === sceneBikeId) : null; /* DEALERARRIVE1_E07_PANEL_DATA: the open panel's bike, read from the shipped BIKES table at render time (E04) -- name and price are never copied into a second table. Declared after the state it reads and above the return that renders it. */
   return (
     <View style={styles.groceryPanel}>
       <View
@@ -8304,6 +8334,15 @@ function DealershipScene({ reduceMotion }) {
                 )}
               </TouchableOpacity>
             ))}
+            {DEALER_SCENE_BIKE_ZONES.map((zb) => (
+              <TouchableOpacity
+                key={'dealer-bike-' + BIKES[zb.bikeIndex].id}
+                accessibilityRole="button"
+                accessibilityLabel={BIKES[zb.bikeIndex].name}
+                onPress={() => { cancelDealerRoutine(); setTapTick((t) => t + 1); setArea('motorcycles'); setSceneBikeId(BIKES[zb.bikeIndex].id); }}
+                style={[styles.groceryZone, { left: zb.zone.x * sceneW, top: zb.zone.y * sceneH, width: zb.zone.w * sceneW, height: zb.zone.h * sceneH, borderColor: 'transparent', backgroundColor: 'transparent' }]}
+              />
+            ))} {/* DEALERARRIVE1_E06_BIKE_BANDS: one invisible tap band per motorcycle drawn in the picture (E03), rendered after the shipped area zones so a tap on a drawn bike lands on its band first; a tap anywhere else on the platform still hits the shipped motorcycles zone under them. A band tap does exactly what the shipped zone tap does -- routine cancels first (E05 idle), the tick re-arms the idle clock, the player walks to the motorcycles stand -- and it also opens that bike's info panel (E08). It calls no buy, confirm or cash function: looking is not buying. */}
             <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: sceneW, height: sceneH }}>
               <SceneAmbientActor sceneW={sceneW} sceneH={sceneH} nodes={DEALER_FLOOR_NODES} routeFor={dealerFloorRoute} legMsFor={dealerLegMs} stops={[{ node: 'cars', dwell: 4600 }, { node: 'sales', dwell: 3800 }]} palettes={PEOPLE1_ACTOR_PALETTES} reduceMotion={reduceMotion} figH={ambFigH} />{/* PEOPLE_PEOPLE1_E12_AMBIENT_ACTOR: the room's one ambient customer (E04), walking this scene's own floor graph between its service stands -- rendered in the same figure layer, before the player figure, so the player paints over him if they cross. Decoration only. */}
               <Animated.View pointerEvents="none" style={{ position: 'absolute', width: figW, height: figH, left: -figW / 2, top: -figH, transformOrigin: '50% 100%', transform: [{ translateX: pos.x }, { translateY: pos.y }, { scale: pos.y.interpolate({ inputRange: [Math.round(sceneH * 0.35), Math.max(Math.round(sceneH * 0.35) + 1, sceneH)], outputRange: [0.8, 1.15], extrapolate: 'clamp' }) }, { scaleX: facing }] }}>{/* IDLEWORK1F_E01_ALWAYS_MOUNTED: the F2 construction (HomeScene's HOMEFURNISH1F2_E03, the yard's HAULING1_E04_ALWAYS_MOUNTED): ONE Animated.View for the player figure, mounted when the scene first lays out and never swapped. The shipped code traded this element for a plain rest View on every walking flip, and a leg animation started in the same commit as the swap never drove the replacement view in React Native Web, so every from-rest walk froze at its first frame -- zone taps and the IDLEWORK1 routine alike. Rest and walking are now the same mounted view, the pose switch inside it in stepPhase, exactly as in the yard: at rest the shipped driver holds pos on the rest node (its opening snap, each walk's completion value, the reduceMotion setValue), where this transform's scale interpolation equals peoplePerspScale, the same linear map the retired rest View's restScale read, so the standing figure renders exactly where that View laid it out -- feet on the stand point, same height, same facing, the step phase at its neutral integer, no pop at walk start or stop. PEOPLE1F_E04_FEET_PIVOT stands: the perspective scale pivots at the feet (transformOrigin '50% 100%'), so the feet track pos.y exactly at every depth. */}
@@ -8313,6 +8352,15 @@ function DealershipScene({ reduceMotion }) {
           </React.Fragment>
         )}
       </View>
+      {sceneBike ? (
+        <View style={{ marginTop: 8, backgroundColor: '#2e5b34', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8 }}>
+          <Text style={{ color: '#ffffff', fontSize: 14, fontWeight: '800' }}>{sceneBike.name}</Text>
+          <Text style={{ color: '#ffffff', fontSize: 13, marginTop: 2 }}>{'Price: $' + sceneBike.price}</Text>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close bike info" onPress={() => setSceneBikeId(null)} style={{ marginTop: 6, alignSelf: 'flex-start', backgroundColor: '#e3b93c', borderRadius: 6, paddingHorizontal: 10, paddingVertical: 4 }}>
+            <Text style={{ color: '#1c2b1e', fontSize: 12, fontWeight: '800' }}>CLOSE</Text>
+          </TouchableOpacity>
+        </View>
+      ) : null} {/* DEALERARRIVE1_E08_BIKE_PANEL: the tapped scene bike's info panel, in normal flow inside the scene's own panel under the picture (the grocery item-panel pattern) -- never an absolute overlay. Name and price are sibling Texts, never nested; the price reads the shipped BIKES row (E07) at render time. The only button is CLOSE (plain text, no emoji), which clears the transient selection (E04). There is deliberately no buy control here: buying stays in the sales list below the scene, byte-for-byte as shipped. */}
     </View>
   );
 }
