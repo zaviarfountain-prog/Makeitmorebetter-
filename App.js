@@ -709,7 +709,7 @@ const SKY_INITIAL = {
   step: 0, cash: 500, savings: 0, /* START500_V1_E02_INITIAL: new games start with $500 cash (Zabby, 2026-11-11). Existing saves unaffected -- the loader replaces SKY_INITIAL wholesale with the parsed save. */
   credit: 575, xp: 0, coins: 0, place: null, employment: 'none',
   training: 'incomplete', pendingWages: 0, goalsDone: [], pendingEvent: null,
-  day: 0, paycheck: 0, lastPayday: -1, lastShiftDay: -1, housing: 'none', jobId: 'none', inventory: [], /* CHAPTER3_BIZ_V1: new save fields. */ ownedBusinesses: [], /* BUSINESS_UPGRADES_V1_E04_INITIAL: new save field. */ businessUpgrades: [], hours: 8, bizWork: {}, businessUnlocked: false, /* CHAPTER3_INV_V1: new save fields. */ savingsPeak: 0, bondOwned: false, fundOwned: false, fundValue: 1000, fundCycle: 0, propertiesOwned: [], /* PROPERTY_LISTINGS_PROP1_E03_INITIAL: new save fields -- the per-property listing records start empty (null = not listed) and the per-property rebuy cooldowns start unset (-1 = no cooldown). The loader normalizes both (E04), the persist effect carries both (E06/E07), restartGame resets both (E08), and only the listing flow writes them (the handlers E11, the offer effect E13). */ propertyListings: { duplex: null, apartment: null, triplex: null }, propertyRebuyUntil: { duplex: -1, apartment: -1, triplex: -1 }, lastInvestPayday: -1, /* BANK_INTEREST_INT1_E03_INITIAL: new save field -- the Friday bank-interest latch starts unset (-1) like its sibling lastInvestPayday; the loader normalizes it (E04), the persist effect carries it (E06/E07), restartGame resets it (E08), and only the Friday interest routine (E09) sets it. */ lastInterestDay: -1, /* NEIGHBORHOOD_FUND_NFUND1_E01_INITIAL: new save field -- the Neighborhood Fund record starts empty: no balance, no growth clock running (startDay -1), no growth tick applied (lastGrowthDay -1). The loader normalizes it (E04), the persist effect carries it (E10/E11), restartGame resets it (E12), and only the fund flow writes it (the buys and sell, E07; the growth effect, E09). */ neighborhoodFund: { balance: 0, startDay: -1, lastGrowthDay: -1 }, investmentsUnlocked: false, /* HARLEY_V1_INITIAL: new save field. */ ownedBikes: [], /* CARS1_V1_E02_INITIAL: new save fields -- a fresh game owns no cars and has none selected. The loader normalizes both (E03), the persist effect carries both (E06), restartGame resets both (E12), and only the car flow writes them (the dealership buy E08, the garage pick E09). */ ownedCars: [], selectedCar: null, /* TRANSIT_V1_SAVE: new save fields. */ transitEmployment: 'none', transitTraining: 'incomplete', /* EXPAND1_A_E06_INITIAL: new save fields -- the Barista job starts unhired with training incomplete, mirroring the transit fields beside them. The loader normalizes both (E07), the persist effect carries both (E09/E10), restartGame resets both (E11), and only the Barista flow writes them (E12). */ coffeeEmployment: 'none', coffeeTraining: 'incomplete', transitBus: null, transitStop: 0, transitAboard: 0, transitBoarded: false, transitShiftActive: false, /* DAILY_LIMIT_V1: new save fields. */ earnedToday: 0, earnedTodayDay: 0, /* COINS_V1_E01_INITIAL: new save fields. */ goalCoinsPaid: [], shiftsThisWeek: 0, shiftsWeekKey: -1, lastShiftBonusWeek: -1, /* COIN_SHOP_V1_E02_INITIAL: new save fields. */ ownedOutfits: ['default'], wornOutfit: 'default', /* HOME_DECOR_V1_E02_INITIAL: new save fields. */ ownedDecorations: [], placedDecorations: [], /* MY_GARAGE_V1_E02_INITIAL: new save field. */ displayBike: null, /* BIKE_COLORS_V1_E02_INITIAL: new save fields. */ ownedBikeColors: ['factory'], appliedBikeColor: 'factory', /* MY_MONEY_V1_E02_INITIAL: new save field. */ lastFridayReport: null, /* MONEY_HISTORY_V1_E02_INITIAL: new save field. */ moneyHistory: [], /* SAVINGS_GOALS_V1_E02_INITIAL: new save field. */ savingsGoal: null, /* EXPLORE_CITY_V1_E02_INITIAL: new save fields. */ playerPos: null, ridingBike: null, /* CITY_JOBS_V1_E02_INITIAL: new save fields. */ activeMission: null, deliveryDay: -1, deliveryCount: 0, /* GYM_GYM1_E06_INITIAL: new save fields -- the gym's workout day stamp starts unset (-1: no workout day recorded yet) and today's workout count starts at 0. The loader normalizes both (E07), the persist effect carries both (E11/E12), restartGame resets both (E13), and only the workout flow writes them (E10). */ gymDay: -1, gymCount: 0, /* BOWLING1_E06_INITIAL: new save field -- the bowling personal best starts at 0 (no game bowled yet). The loader normalizes it (E07), the persist effect carries it (E09/E10), restartGame resets it (E11), and only a finished game that beats it writes it (E13). */ bowlingBest: 0, /* EXPAND1_C_E15_INITIAL: new save fields -- the two city jobs' day stamps start unset (-1) and today's counts at 0, in the deliveryDay / deliveryCount shape. The loader normalizes all four (E16), the persist effect carries them (E18/E19), restartGame resets them (E20), and only the completion branch writes them (E11). */ parkDay: -1, parkCount: 0, restockDay: -1, restockCount: 0, deliveryPayWaiting: 0, deliverySummary: null, /* DELIVERY_ROUTES_DELIVERY1_E13_INITIAL: new save fields -- completed-route pay waiting to collect starts at $0 and no route summary is stored; the loader normalizes both (E14), the persist effect carries both (E17/E18), and restartGame resets both (E30). */ deliveryLastCollect: null, /* COLLECTION_UX_DELIVERY2_E03_INITIAL: new save field -- the last delivery collect stamp ({amount, day}) starts null (nothing collected yet); the loader normalizes it (E04), the persist effect carries it (E10/E11), restartGame resets it (E12), and only a successful collect writes it (E06). */ /* MY_HOME_INTERIOR_V1_E02_INITIAL: new save field. */ homeLayout: null, /* FURNITURE_STORE_V1_E02_INITIAL: new save field. */ ownedFurniture: [], /* HOMEFURNISH1_E02_INITIAL: new save field -- the one-time furnished-home migration latch (E03/E10); false until the loader runs the grant once. */ homeFurnishV1: false, /* HOMEROOMS1_ROOMS_E02_INITIAL: new save field -- the one-time rooms re-seat latch (E07/E08); false until the loader runs the re-seat once. */ homeRoomsV1: false, /* SKY_CITY_TRAVEL_V1_E02_INITIAL: new save field -- the Settings arrow-controls toggle; true = the city D-pad shows. */ showArrows: true, /* DEALERSHIP_OWNERSHIP_DEAL1_E02_INITIAL: new save fields -- dealership ownership starts unowned, with no profit waiting, no sales, no last sale, and the daily sale latch unset (-1). The loader normalizes each field, the persist effect carries each, and restartGame resets each. */ dealershipOwned: false, dealershipProfit: 0, dealershipSales: 0, dealershipLastSale: null, lastDealershipSaleDay: -1, /* BUSINESS_HEADQUARTERS_HQ1_E02_INITIAL: new save field -- the dealership customer-sale history starts empty; the loader normalizes it, the persist effect carries it, and restartGame resets it. */ dealershipHistory: [], /* DEALERSHIP_EXPANSION_DX1_E02_INITIAL: new save fields -- the showroom starts at level 1, lifetime profit starts null in the raw save (the loader migrates it to a real total: seeded from Money History for older saves; a fresh game reads the null as 0), and no sale notice is waiting. The loader normalizes each field, the persist effect carries each, and restartGame resets each. */ dealershipLevel: 1, dealershipLifetimeProfit: null, dealershipNotice: null, /* BUSINESS_MANAGEMENT_BM1_E02_INITIAL: new save field -- the per-business lifetime job earnings, one total per business, starting at zero and only ever growing by one increment per paid job (E08/E09). The loader normalizes the field, the persist effect carries it, and restartGame resets it. Past job earnings are never reconstructed: a save that predates the field starts at zero and counts forward. */ bizLifetimeEarnings: { cleaning: 0, hauling: 0, foodstand: 0, barbershop: 0, coffee: 0 }, /* EXPAND2_C_E05_INITIAL_LIFETIME: the Coffee Shop's lifetime job earnings start at zero, in the shipped keyed shape. */ /* EXPAND1_B_E05_INITIAL_LIFETIME: the Barbershop's lifetime job earnings start at zero, in the shipped keyed shape. */ /* CITY_BUSINESS_JOBS_CBJ1_E02_INITIAL: new save field -- the Business Job History: one record per CITY business job completed through the CITY JOBS board (business, weekday, customer, amount), newest last, capped at 50. The loader normalizes it, the persist effect carries it, and restartGame resets it. Interior WORK A JOB completions never enter it -- it is the city jobs record. */ bizJobHistory: [], /* CLEANING_HAULING_EXPANSION_CHX1_E06_INITIAL: new save fields -- tier-2 upgrades start unowned (an id list mirroring businessUpgrades), cleaning/hauling job profit starts with nothing waiting to collect, and the all-time completed-jobs counter starts at zero for both pool businesses. The loader normalizes/seeds each field, the persist effect carries each, and restartGame resets each. */ businessUpgrades2: [], bizWaiting: { cleaning: 0, hauling: 0, foodstand: 0, barbershop: 0, coffee: 0 }, bizJobsDone: { cleaning: 0, hauling: 0, foodstand: 0, barbershop: 0, coffee: 0 }, /* EXPAND2_C_E04_INITIAL: the Coffee Shop's waiting pool and all-time completed-jobs counter start at zero, in the shipped keyed shapes -- no new top-level save fields. */ /* EXPAND1_B_E04_INITIAL: the Barbershop's waiting pool and all-time completed-jobs counter start at zero, in the shipped keyed shapes -- no new top-level save fields. */ /* MAES_PLACE_MAE1_E06_INITIAL: new save field -- the most recent Mae's Place customer round starts as no record (null). The loader normalizes it and stamps the latch for a restaurant already owned (E08); the persist effect carries it (E17/E18); restartGame resets it (E20); only the round flow writes it (the purchase stamp E16, the daily round E19). */ maeLastRound: null, /* FOOD_STAND_EXPANSION_FSX1_E11_INITIAL_POOL */ maeSound: { m: 0, v: 0.75 }, /* MAES_JUICE_MAESPLACE_JUICE1_E24_INITIAL: the sound settings (E22) start at the defaults -- sound on, three-quarter volume. The loader normalizes the stored record (E23), the Game state mirrors it (E25), the persist effect writes it back (E26) and restartGame resets it (E27). */ /* BUSINESS_EXPANSION_BIZX1_E03_INITIAL: the selected work vehicle (E02) starts unselected; the loader normalizes it against ownership, the persist effect carries it, and restartGame resets it. */ selectedWorkVehicle: null, /* FOOD_STAND_EXPANSION_FSX1_E12_INITIAL_MANAGE: which business the MANAGE_BIZ screen shows is part of the save since FSX1 -- a game closed on a management screen reopens on the same business's screen (E10/E13-E15). A fresh game is on no management screen. */ manageBizId: null, /* GROCERIES_GROCERIES1_E02_INITIAL: the grocery bag starts empty -- a map of GROCERY_ITEMS id -> count bought at the grocery store (items E03); the loader normalizes it (E04), Game state mirrors it (E05), the persist effect carries it (E06/E07), restartGame resets it (E08), and only the checkout handler writes it (E05C). */ groceryBag: {}
+  day: 0, paycheck: 0, lastPayday: -1, lastShiftDay: -1, housing: 'none', jobId: 'none', inventory: [], /* CHAPTER3_BIZ_V1: new save fields. */ ownedBusinesses: [], /* BUSINESS_UPGRADES_V1_E04_INITIAL: new save field. */ businessUpgrades: [], hours: 8, bizWork: {}, businessUnlocked: false, /* CHAPTER3_INV_V1: new save fields. */ savingsPeak: 0, bondOwned: false, fundOwned: false, fundValue: 1000, fundCycle: 0, propertiesOwned: [], /* PROPERTY_LISTINGS_PROP1_E03_INITIAL: new save fields -- the per-property listing records start empty (null = not listed) and the per-property rebuy cooldowns start unset (-1 = no cooldown). The loader normalizes both (E04), the persist effect carries both (E06/E07), restartGame resets both (E08), and only the listing flow writes them (the handlers E11, the offer effect E13). */ propertyListings: { duplex: null, apartment: null, triplex: null }, propertyRebuyUntil: { duplex: -1, apartment: -1, triplex: -1 }, lastInvestPayday: -1, /* BANK_INTEREST_INT1_E03_INITIAL: new save field -- the Friday bank-interest latch starts unset (-1) like its sibling lastInvestPayday; the loader normalizes it (E04), the persist effect carries it (E06/E07), restartGame resets it (E08), and only the Friday interest routine (E09) sets it. */ lastInterestDay: -1, /* NEIGHBORHOOD_FUND_NFUND1_E01_INITIAL: new save field -- the Neighborhood Fund record starts empty: no balance, no growth clock running (startDay -1), no growth tick applied (lastGrowthDay -1). The loader normalizes it (E04), the persist effect carries it (E10/E11), restartGame resets it (E12), and only the fund flow writes it (the buys and sell, E07; the growth effect, E09). */ neighborhoodFund: { balance: 0, startDay: -1, lastGrowthDay: -1 }, investmentsUnlocked: false, /* HARLEY_V1_INITIAL: new save field. */ ownedBikes: [], /* CARS1_V1_E02_INITIAL: new save fields -- a fresh game owns no cars and has none selected. The loader normalizes both (E03), the persist effect carries both (E06), restartGame resets both (E12), and only the car flow writes them (the dealership buy E08, the garage pick E09). */ ownedCars: [], selectedCar: null, /* TRANSIT_V1_SAVE: new save fields. */ transitEmployment: 'none', transitTraining: 'incomplete', /* EXPAND1_A_E06_INITIAL: new save fields -- the Barista job starts unhired with training incomplete, mirroring the transit fields beside them. The loader normalizes both (E07), the persist effect carries both (E09/E10), restartGame resets both (E11), and only the Barista flow writes them (E12). */ coffeeEmployment: 'none', coffeeTraining: 'incomplete', transitBus: null, transitStop: 0, transitAboard: 0, transitBoarded: false, transitShiftActive: false, /* DAILY_LIMIT_V1: new save fields. */ earnedToday: 0, earnedTodayDay: 0, /* COINS_V1_E01_INITIAL: new save fields. */ goalCoinsPaid: [], shiftsThisWeek: 0, shiftsWeekKey: -1, lastShiftBonusWeek: -1, /* COIN_SHOP_V1_E02_INITIAL: new save fields. */ ownedOutfits: ['default'], wornOutfit: 'default', hairStyle: 'classic', /* BARBER1_E02_INITIAL: new save field -- the player's current haircut style id (BARBER1_STYLES, E01); starts 'classic', the shipped look. The loader normalizes it (E03), Game state mirrors it (E04), the persist effect carries it (E06/E07), restartGame resets it (E08), and only the haircut flow writes it (the handler, E05). */ /* HOME_DECOR_V1_E02_INITIAL: new save fields. */ ownedDecorations: [], placedDecorations: [], /* MY_GARAGE_V1_E02_INITIAL: new save field. */ displayBike: null, /* BIKE_COLORS_V1_E02_INITIAL: new save fields. */ ownedBikeColors: ['factory'], appliedBikeColor: 'factory', /* MY_MONEY_V1_E02_INITIAL: new save field. */ lastFridayReport: null, /* MONEY_HISTORY_V1_E02_INITIAL: new save field. */ moneyHistory: [], /* SAVINGS_GOALS_V1_E02_INITIAL: new save field. */ savingsGoal: null, /* EXPLORE_CITY_V1_E02_INITIAL: new save fields. */ playerPos: null, ridingBike: null, /* CITY_JOBS_V1_E02_INITIAL: new save fields. */ activeMission: null, deliveryDay: -1, deliveryCount: 0, /* GYM_GYM1_E06_INITIAL: new save fields -- the gym's workout day stamp starts unset (-1: no workout day recorded yet) and today's workout count starts at 0. The loader normalizes both (E07), the persist effect carries both (E11/E12), restartGame resets both (E13), and only the workout flow writes them (E10). */ gymDay: -1, gymCount: 0, /* BOWLING1_E06_INITIAL: new save field -- the bowling personal best starts at 0 (no game bowled yet). The loader normalizes it (E07), the persist effect carries it (E09/E10), restartGame resets it (E11), and only a finished game that beats it writes it (E13). */ bowlingBest: 0, /* EXPAND1_C_E15_INITIAL: new save fields -- the two city jobs' day stamps start unset (-1) and today's counts at 0, in the deliveryDay / deliveryCount shape. The loader normalizes all four (E16), the persist effect carries them (E18/E19), restartGame resets them (E20), and only the completion branch writes them (E11). */ parkDay: -1, parkCount: 0, restockDay: -1, restockCount: 0, deliveryPayWaiting: 0, deliverySummary: null, /* DELIVERY_ROUTES_DELIVERY1_E13_INITIAL: new save fields -- completed-route pay waiting to collect starts at $0 and no route summary is stored; the loader normalizes both (E14), the persist effect carries both (E17/E18), and restartGame resets both (E30). */ deliveryLastCollect: null, /* COLLECTION_UX_DELIVERY2_E03_INITIAL: new save field -- the last delivery collect stamp ({amount, day}) starts null (nothing collected yet); the loader normalizes it (E04), the persist effect carries it (E10/E11), restartGame resets it (E12), and only a successful collect writes it (E06). */ /* MY_HOME_INTERIOR_V1_E02_INITIAL: new save field. */ homeLayout: null, /* FURNITURE_STORE_V1_E02_INITIAL: new save field. */ ownedFurniture: [], /* HOMEFURNISH1_E02_INITIAL: new save field -- the one-time furnished-home migration latch (E03/E10); false until the loader runs the grant once. */ homeFurnishV1: false, /* HOMEROOMS1_ROOMS_E02_INITIAL: new save field -- the one-time rooms re-seat latch (E07/E08); false until the loader runs the re-seat once. */ homeRoomsV1: false, /* SKY_CITY_TRAVEL_V1_E02_INITIAL: new save field -- the Settings arrow-controls toggle; true = the city D-pad shows. */ showArrows: true, /* DEALERSHIP_OWNERSHIP_DEAL1_E02_INITIAL: new save fields -- dealership ownership starts unowned, with no profit waiting, no sales, no last sale, and the daily sale latch unset (-1). The loader normalizes each field, the persist effect carries each, and restartGame resets each. */ dealershipOwned: false, dealershipProfit: 0, dealershipSales: 0, dealershipLastSale: null, lastDealershipSaleDay: -1, /* BUSINESS_HEADQUARTERS_HQ1_E02_INITIAL: new save field -- the dealership customer-sale history starts empty; the loader normalizes it, the persist effect carries it, and restartGame resets it. */ dealershipHistory: [], /* DEALERSHIP_EXPANSION_DX1_E02_INITIAL: new save fields -- the showroom starts at level 1, lifetime profit starts null in the raw save (the loader migrates it to a real total: seeded from Money History for older saves; a fresh game reads the null as 0), and no sale notice is waiting. The loader normalizes each field, the persist effect carries each, and restartGame resets each. */ dealershipLevel: 1, dealershipLifetimeProfit: null, dealershipNotice: null, /* BUSINESS_MANAGEMENT_BM1_E02_INITIAL: new save field -- the per-business lifetime job earnings, one total per business, starting at zero and only ever growing by one increment per paid job (E08/E09). The loader normalizes the field, the persist effect carries it, and restartGame resets it. Past job earnings are never reconstructed: a save that predates the field starts at zero and counts forward. */ bizLifetimeEarnings: { cleaning: 0, hauling: 0, foodstand: 0, barbershop: 0, coffee: 0 }, /* EXPAND2_C_E05_INITIAL_LIFETIME: the Coffee Shop's lifetime job earnings start at zero, in the shipped keyed shape. */ /* EXPAND1_B_E05_INITIAL_LIFETIME: the Barbershop's lifetime job earnings start at zero, in the shipped keyed shape. */ /* CITY_BUSINESS_JOBS_CBJ1_E02_INITIAL: new save field -- the Business Job History: one record per CITY business job completed through the CITY JOBS board (business, weekday, customer, amount), newest last, capped at 50. The loader normalizes it, the persist effect carries it, and restartGame resets it. Interior WORK A JOB completions never enter it -- it is the city jobs record. */ bizJobHistory: [], /* CLEANING_HAULING_EXPANSION_CHX1_E06_INITIAL: new save fields -- tier-2 upgrades start unowned (an id list mirroring businessUpgrades), cleaning/hauling job profit starts with nothing waiting to collect, and the all-time completed-jobs counter starts at zero for both pool businesses. The loader normalizes/seeds each field, the persist effect carries each, and restartGame resets each. */ businessUpgrades2: [], bizWaiting: { cleaning: 0, hauling: 0, foodstand: 0, barbershop: 0, coffee: 0 }, bizJobsDone: { cleaning: 0, hauling: 0, foodstand: 0, barbershop: 0, coffee: 0 }, /* EXPAND2_C_E04_INITIAL: the Coffee Shop's waiting pool and all-time completed-jobs counter start at zero, in the shipped keyed shapes -- no new top-level save fields. */ /* EXPAND1_B_E04_INITIAL: the Barbershop's waiting pool and all-time completed-jobs counter start at zero, in the shipped keyed shapes -- no new top-level save fields. */ /* MAES_PLACE_MAE1_E06_INITIAL: new save field -- the most recent Mae's Place customer round starts as no record (null). The loader normalizes it and stamps the latch for a restaurant already owned (E08); the persist effect carries it (E17/E18); restartGame resets it (E20); only the round flow writes it (the purchase stamp E16, the daily round E19). */ maeLastRound: null, /* FOOD_STAND_EXPANSION_FSX1_E11_INITIAL_POOL */ maeSound: { m: 0, v: 0.75 }, /* MAES_JUICE_MAESPLACE_JUICE1_E24_INITIAL: the sound settings (E22) start at the defaults -- sound on, three-quarter volume. The loader normalizes the stored record (E23), the Game state mirrors it (E25), the persist effect writes it back (E26) and restartGame resets it (E27). */ /* BUSINESS_EXPANSION_BIZX1_E03_INITIAL: the selected work vehicle (E02) starts unselected; the loader normalizes it against ownership, the persist effect carries it, and restartGame resets it. */ selectedWorkVehicle: null, /* FOOD_STAND_EXPANSION_FSX1_E12_INITIAL_MANAGE: which business the MANAGE_BIZ screen shows is part of the save since FSX1 -- a game closed on a management screen reopens on the same business's screen (E10/E13-E15). A fresh game is on no management screen. */ manageBizId: null, /* GROCERIES_GROCERIES1_E02_INITIAL: the grocery bag starts empty -- a map of GROCERY_ITEMS id -> count bought at the grocery store (items E03); the loader normalizes it (E04), Game state mirrors it (E05), the persist effect carries it (E06/E07), restartGame resets it (E08), and only the checkout handler writes it (E05C). */ groceryBag: {}
 };
 
 const STORE_ITEMS = [
@@ -4120,7 +4120,7 @@ function ambientSeatDropPx(figH) {
   return thighLen - 1;
 }
 
-function SceneAmbientActor({ sceneW, sceneH, nodes, routeFor, legMsFor, stops, palettes, reduceMotion, figH, seatCutout, seatWalkOcc, seatLowerMs }) { /* PEOPLE2Y_PEOPLE2PLACE10_E02_ACTOR_LOWER_PROP: PEOPLE2PLACE10 -- the actor gains a third optional prop, seatLowerMs: a scene that passes it (the Coffee Shop, E10) gets the solid lowering sit (E03-E09) -- the seated figure starts raised by the pose drop (E01), swaps at head-and-torso alignment, sinks onto the cushion over seatLowerMs, dwells, and rises the same way. A transform, never an opacity: the swap was an instant state flip with no fade to cure, and none is added. Scenes that pass nothing take the shipped lines at every branch the prop touches, so their behaviour is byte-identical in effect (the PEOPLE2ALL seatCutout / PLACE5 seatWalkOcc opt-in pattern). */ /* PEOPLE2A_PEOPLE2ALL_E02_ACTOR_SEATOCC: PEOPLE2ALL -- the actor gains an optional seat occluder (E05): a furniture cutout of the room's own art, painted over the seated customer only, for the rooms whose seat furniture stands in front of the sitter (bank, coffee). Rooms that pass nothing render exactly as before. */ /* PEOPLE2T_PEOPLE2PLACE5_E05_ACTOR_WALK_OCC: PEOPLE2PLACE5 -- the actor gains a second optional occluder prop, seatWalkOcc: an array of gated furniture cutouts painted over the WALKING figure only (E06), on the Mae's walk-piece gate form -- each piece fully on while his feet are at or north of g0 of the scene height and fully off at g1 -- for a seat whose settle crosses its own furniture (the coffee seat, E09). It is the walking counterpart of seatCutout: that one covers the seated figure, this one covers the walk into the seat. Rooms that pass nothing render exactly as before; the bank's call passes none, so the shared actor's other rooms are byte-identical in behaviour. */
+function SceneAmbientActor({ sceneW, sceneH, nodes, routeFor, legMsFor, stops, palettes, reduceMotion, figH, seatCutout, seatWalkOcc, seatLowerMs, onPersonTap }) { /* BARBER1_E10_ACTOR_TAP: BARBER1 -- the actor gains TALK1's opt-in tap prop (E09/E10 there), passed only by the barbershop's render (E13 in BarbershopScene): with it, the root goes "box-none" and one transparent Pressable lies over the figure in each of its dresses (E10 below), so a tap on the customer reaches the scene's talk handler while every other tap still falls through to the scene's zones. Without it -- every other room -- the actor renders exactly as shipped, pointerEvents "none" and no overlay. The loop, the values and every step are untouched: tapping the customer never starts, stops or alters a single animation. */ /* PEOPLE2Y_PEOPLE2PLACE10_E02_ACTOR_LOWER_PROP: PEOPLE2PLACE10 -- the actor gains a third optional prop, seatLowerMs: a scene that passes it (the Coffee Shop, E10) gets the solid lowering sit (E03-E09) -- the seated figure starts raised by the pose drop (E01), swaps at head-and-torso alignment, sinks onto the cushion over seatLowerMs, dwells, and rises the same way. A transform, never an opacity: the swap was an instant state flip with no fade to cure, and none is added. Scenes that pass nothing take the shipped lines at every branch the prop touches, so their behaviour is byte-identical in effect (the PEOPLE2ALL seatCutout / PLACE5 seatWalkOcc opt-in pattern). */ /* PEOPLE2A_PEOPLE2ALL_E02_ACTOR_SEATOCC: PEOPLE2ALL -- the actor gains an optional seat occluder (E05): a furniture cutout of the room's own art, painted over the seated customer only, for the rooms whose seat furniture stands in front of the sitter (bank, coffee). Rooms that pass nothing render exactly as before. */ /* PEOPLE2T_PEOPLE2PLACE5_E05_ACTOR_WALK_OCC: PEOPLE2PLACE5 -- the actor gains a second optional occluder prop, seatWalkOcc: an array of gated furniture cutouts painted over the WALKING figure only (E06), on the Mae's walk-piece gate form -- each piece fully on while his feet are at or north of g0 of the scene height and fully off at g1 -- for a seat whose settle crosses its own furniture (the coffee seat, E09). It is the walking counterpart of seatCutout: that one covers the seated figure, this one covers the walk into the seat. Rooms that pass nothing render exactly as before; the bank's call passes none, so the shared actor's other rooms are byte-identical in behaviour. */
   const pos = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current;
   const stepPhase = useRef(new Animated.Value(0)).current;
   const seatSinkY = useRef(new Animated.Value(0)).current; /* PEOPLE2Y_PEOPLE2PLACE10_E03_SINK_REF: PEOPLE2PLACE10 -- the seated figure's sink offset (E09's wrapper): 0 at rest on the seat point, -seatDropPx while raised to head-alignment for the swap. A transform, never an opacity -- the figure is solid at every value. Only a seatLowerMs scene ever moves it; for every other scene it rests at 0, unmoving and unread. Declared with the actor's other values, above the effect and the render. */
@@ -4317,7 +4317,7 @@ function SceneAmbientActor({ sceneW, sceneH, nodes, routeFor, legMsFor, stops, p
   const pal = palettes[paletteIdx % palettes.length];
   const figW = Math.round(figH * 0.6);
   return (
-    <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: sceneW, height: sceneH, overflow: 'hidden' }}>{/* PEOPLEDOOR_PEOPLEDOOR1_E09_CLIP_GATE: PEOPLEDOOR1 -- the actor's own layer clips at the scene rect, exactly as Mae's room clips its walkers, so the below-floor half of the door legs is never painted over whatever sits below the scene; and while the customer is gone (offstage, between his walk out and the next walk in) the layer renders nothing at all -- he exists in the room only while visibly in it. Under reduceMotion the gate never shuts: the shipped standing-at-the-entry figure is untouched. */}
+    <View pointerEvents={onPersonTap ? 'box-none' : 'none'} style={{ position: 'absolute', left: 0, top: 0, width: sceneW, height: sceneH, overflow: 'hidden' }}>{/* PEOPLEDOOR_PEOPLEDOOR1_E09_CLIP_GATE: PEOPLEDOOR1 -- the actor's own layer clips at the scene rect, exactly as Mae's room clips its walkers, so the below-floor half of the door legs is never painted over whatever sits below the scene; and while the customer is gone (offstage, between his walk out and the next walk in) the layer renders nothing at all -- he exists in the room only while visibly in it. Under reduceMotion the gate never shuts: the shipped standing-at-the-entry figure is untouched. */}
       {gone && !reduceMotion ? null : walking ? (
         <Animated.View pointerEvents="none" style={{ position: 'absolute', width: figW, height: figH, left: -figW / 2, top: -figH, transformOrigin: '50% 100%', transform: [{ translateX: pos.x }, { translateY: pos.y }, { scale: pos.y.interpolate({ inputRange: [Math.round(sceneH * 0.35), Math.max(Math.round(sceneH * 0.35) + 1, sceneH)], outputRange: [0.8, 1.15], extrapolate: 'clamp' }) }, { scaleX: facing }] }}>{/* PEOPLE1F_E04_FEET_PIVOT: the walking figure's perspective scale now pivots at its feet (transformOrigin '50% 100%') and the old extra translateY drift (a hand-tuned compensation for the centre pivot, +0.1 * figH at the back of the room to -0.075 * figH at the front) is gone -- the scale grows the figure upward from the floor point, so the feet track pos.y exactly at every depth instead of resting on a cancellation between two interpolations, and the handoff to the rest figure (whose bottom is the same stand point) never pops. */}
           <NaturalPersonFigure height={figH} shirt={pal.shirt} hair={pal.hair} skin={pal.skin} pants={pal.pants} phase={stepPhase} />
@@ -4333,6 +4333,14 @@ function SceneAmbientActor({ sceneW, sceneH, nodes, routeFor, legMsFor, stops, p
           )} {/* PEOPLE2Y_PEOPLE2PLACE10_E09_FIGURE_WRAP: PEOPLE2PLACE10 -- only while a seatLowerMs scene's customer sits does the seated figure ride the sink (E03/E07): the wrapper is a plain block child of the rest wrapper with the figure's own box, bottom-anchored by the wrapper's shipped flex-end exactly as the bare figure was, so at sink 0 the seated geometry is the shipped one to the pixel, and the seat cutout (a later sibling, outside the wrapper) stays pixel-locked over his legs while he descends behind it. Standing rests and every scene without the prop render the bare shipped line. */}
         </View>
       )}
+      {onPersonTap && walking && !(gone && !reduceMotion) ? (
+        <Animated.View pointerEvents="box-none" style={{ position: 'absolute', width: figW, height: figH, left: -figW / 2, top: -figH, transformOrigin: '50% 100%', transform: [{ translateX: pos.x }, { translateY: pos.y }, { scale: pos.y.interpolate({ inputRange: [Math.round(sceneH * 0.35), Math.max(Math.round(sceneH * 0.35) + 1, sceneH)], outputRange: [0.8, 1.15], extrapolate: 'clamp' }) }, { scaleX: facing }] }}>
+          <Pressable onPress={onPersonTap} style={styles.talkTapFill} />
+        </Animated.View>
+      ) : null} {/* BARBER1_E10_WALK_TAP: the walking dress's tap target -- a twin of the figure's own Animated.View (same box, same transform, declared directly after the figure ternary so it paints over the figure and under nothing that takes taps), carrying one transparent fill Pressable (E15). It renders nothing and moves nothing: it only takes the tap. */}
+      {onPersonTap && !walking && !(gone && !reduceMotion) ? (
+        <Pressable onPress={onPersonTap} style={{ position: 'absolute', width: figW, height: figH, left: restPt.x - figW / 2, top: restPt.y - (figH * (1 + restScale)) / 2 }} />
+      ) : null} {/* BARBER1_E10_REST_TAP: the rest dress's tap target -- the rest wrapper's own box (same left/top/width/height the shipped wrapper computes), transparent, painted after the figure. While the customer is gone (offstage) neither target exists, exactly as no figure exists. */}
       {walking && seatWalkOcc ? seatWalkOcc.map((occ, oi) => (
         <Animated.View key={'walk-occ-' + oi} pointerEvents="none" style={{ position: 'absolute', left: occ.x * sceneW, top: occ.y * sceneH, width: occ.w * sceneW, height: occ.h * sceneH, opacity: pos.y.interpolate({ inputRange: [occ.g0 * sceneH, Math.max(occ.g0 * sceneH + 1, occ.g1 * sceneH)], outputRange: [1, 0], extrapolate: 'clamp' }) }}>
           <Image pointerEvents="none" source={occ.src} style={{ width: occ.w * sceneW, height: occ.h * sceneH }} resizeMode="stretch" />
@@ -8630,6 +8638,91 @@ function CoffeeScene({ reduceMotion }) {
   );
 }
 
+/* BARBER1_E01_TABLES: BARBER1 -- the barbershop haircut,
+ * on Zabby's own-words approval 2026-12-24 ("Barbershop",
+ * then "Yes" to the plan as proposed: walk in, tappable
+ * people, sit in the barber chair with a smooth lowering
+ * sit, the barber comes over, pick a haircut style, a
+ * short clipper moment, get up with the new look, $30
+ * cash). The $30 is the build's ONLY new economy value,
+ * approved with the plan; starting cash ($500), Hauling
+ * ($360, Friday payday, no instant pay) and every shipped
+ * price are untouched. The styles map onto the two hair
+ * channels NaturalPersonFigure already draws -- the hair
+ * colour and the hairLong length -- so no new
+ * character-art system exists: a style IS a colour/length
+ * pair the shipped figure renders. The player's chair is
+ * the LEFT barber chair: the middle chair is the ambient
+ * customer's (SIT1's seat anchor, unmoved) and the right
+ * chair stands in the front counter's corner. The seat
+ * anchor follows SIT1's derivation exactly -- the feet
+ * point at the chair's footrest whose seated seat line
+ * lands mid seat band: the left chair's cushion centre
+ * measures (0.338, 0.577) in the room art and its
+ * footrest (0.341, 0.617), the middle chair's proven pair
+ * being cushion ~0.577 / anchor (0.565, 0.63) -- so the
+ * left anchor is (0.338, 0.63), the same depth as the
+ * customer's, and BARBER1_SEAT_VIA is the open lane point
+ * in front of it (the coffee settle's shape: arrive on
+ * the lane, turn, step north into the chair). The
+ * barber's spot stands on open tile in front of the gap
+ * between the left and middle chairs. Pure data and pure
+ * helpers; nothing here persists -- the one persisted
+ * value is the style id itself (SKY_INITIAL hairStyle,
+ * E02). */
+const BARBER1_CUT_PRICE = 30;
+const BARBER1_LOWER_MS = 350;
+const BARBER1_CUT_MS = 3000;
+const BARBER1_DONE_MS = 1800;
+const BARBER1_SEAT = { x: 0.338, y: 0.63 };
+const BARBER1_SEAT_VIA = { x: 0.42, y: 0.69 };
+const BARBER1_BARBER_SPOT = { x: 0.445, y: 0.665 };
+const BARBER1_STYLES = [
+  { id: 'classic', name: 'Classic Cut', hair: '#3a2412', hairLong: false },
+  { id: 'fade', name: 'Fresh Fade', hair: '#101010', hairLong: false },
+  { id: 'long', name: 'Long & Wavy', hair: '#3a2412', hairLong: true },
+  { id: 'silver', name: 'Silver Fox', hair: '#b9b9b9', hairLong: false },
+];
+function barber1StyleById(styleId) {
+  for (let i = 0; i < BARBER1_STYLES.length; i++) if (BARBER1_STYLES[i].id === styleId) return BARBER1_STYLES[i];
+  return BARBER1_STYLES[0];
+}
+function normalizeHairStyle(value) {
+  return typeof value === 'string' && BARBER1_STYLES.some((s) => s.id === value) ? value : 'classic';
+}
+/* BARBER1_E01B_CUT_PLAN: the haircut gate, pure -- the
+ * planGroceryCheckout shape (GROCERIES1 E03E). A cut
+ * costs BARBER1_CUT_PRICE cash, charged when the style
+ * is picked, before the clippers run (the shop's own
+ * order: pick, pay, cut). Under the price the plan
+ * refuses with the message the scene shows and no state
+ * moves; at or over it the plan carries the exact
+ * post-charge cash the Game handler (E05) writes,
+ * beside the style it sets. */
+function barber1CutPlan(cash, styleId) {
+  const style = barber1StyleById(styleId);
+  const balance = Number.isFinite(cash) ? cash : 0;
+  if (balance < BARBER1_CUT_PRICE) return { ok: false, message: 'A haircut is $' + BARBER1_CUT_PRICE + ' \u2014 you have $' + balance + '. Earn a little more and come back.', style: style, cashAfter: balance };
+  return { ok: true, message: '', style: style, cashAfter: balance - BARBER1_CUT_PRICE };
+}
+/* BARBER1_E01C_LINES: the shop's talk pools, in TALK1's
+ * voice and rotation (talkPickLine, TALK1 E04): the
+ * barber -- the room's host: the chair, the price, shop
+ * pride, one saver-flavoured tip in the city's spirit --
+ * and the customer in the middle chair. Pools of at
+ * least three, worked through in order before any line
+ * repeats, exactly like the city's people. */
+const BARBER1_BARBER_LINES = [
+  'Welcome in. Take a seat in the chair when you are ready \u2014 a cut is $30.',
+  'Thirty years behind that chair. I have seen every hairstyle come back twice.',
+  'A fresh cut changes how a day feels. You walk out standing taller.',
+  'Keep a little saved for the in-between cuts. That is the secret to always looking sharp.',
+];
+const BARBER1_CUSTOMER_LINES = [
+  'Best chair in Sky City. I would not trust my head to anyone else.',
+  'I come in every other Friday, right after payday.',
+  'Last time I tried cutting my own hair... we do not talk about last time.',
+];
 /* INTERIORS_INTERIORS1_BARBER_E02_AREAS: the barbershop
  * artwork's areas. Each entry carries the stand (the
  * open-floor point the player walks to, mirroring the
@@ -8720,6 +8813,161 @@ function barberFloorRoute(fromId, toId) {
 function barberLegMs(distPx) {
   return Math.max(250, Math.round(distPx * 2.4));
 }
+/* BARBER1_E01D_NPC_ROUTE: the barber's private route
+ * wrapper, the SceneAmbientActor routeForAll shape
+ * (SIT1 E02): his spot hangs off the shipped graph's
+ * midLane as a spur, so every graph leg routes exactly
+ * as the shipped barberFloorRoute routes it, and the
+ * player's own nodes, routes, stands and taps never see
+ * the spot. BARBER1_NPC_NODES is the shipped table with
+ * the spot merged in -- the scene's own table is never
+ * written to. Declared here, below BARBER_FLOOR_NODES
+ * (its only eval-time read), above its one caller. */
+const BARBER1_NPC_NODES = { ...BARBER_FLOOR_NODES, barberSpot: BARBER1_BARBER_SPOT };
+function barber1NpcRoute(fromId, toId) {
+  if (fromId === toId) return [fromId];
+  if (toId === 'barberSpot') return barberFloorRoute(fromId, 'midLane').concat(['barberSpot']);
+  if (fromId === 'barberSpot') return ['barberSpot'].concat(barberFloorRoute('midLane', toId));
+  return barberFloorRoute(fromId, toId);
+}
+
+/* BARBER1_E11_BARBER_ACTOR: the barber himself -- a
+ * small dedicated actor in the scenes' own construction
+ * (the routed-walk discipline the player and the ambient
+ * customer both use): he stands at the grooming stand
+ * (the staff slot behind the counter's pass) until the
+ * scene calls him to the chair (atChair), walks the
+ * shipped floor graph plus his spot spur (E01D) at the
+ * shipped leg timing, and walks back when the call
+ * drops. Every leg starts through the deferred start
+ * (PEOPLEDOOR1F's startLegAnim discipline: one frame
+ * after setup, re-checking cancelled and walk identity),
+ * because his first leg after standing still flips his
+ * walking state in the same tick that sets the leg up --
+ * the start-vs-remount freeze class that fix exists for.
+ * His position is placed at the grooming stand in the
+ * mount effect before he first paints (he renders
+ * nothing until placed), so he never flashes at the
+ * room's corner. A re-run mid-walk (the call flipping,
+ * a resize) resumes from whichever end of the in-flight
+ * edge he is nearer -- the player's own E05 resume,
+ * copied line for line. Under reduceMotion he steps
+ * between his two posts with no animation, the scenes'
+ * own rule. He wears the apron panel NaturalPersonFigure
+ * already draws. Tappable when the scene passes
+ * onPersonTap (the E10 pattern): one transparent
+ * Pressable over his figure. He holds no game state and
+ * persists nothing. */
+function BarberNpcActor({ sceneW, sceneH, figH, reduceMotion, atChair, onArrive, onPersonTap }) {
+  const figW = Math.round(figH * 0.6);
+  const pos = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current;
+  const stepPhase = useRef(new Animated.Value(0)).current;
+  const posNowRef = useRef(null);
+  const walkRef = useRef(null);
+  const nodeRef = useRef('grooming');
+  const edgeRef = useRef(null);
+  const facingRef = useRef(1);
+  const [placed, setPlaced] = useState(false);
+  const [facing, setFacing] = useState(1);
+  const onArriveRef = useRef(onArrive);
+  onArriveRef.current = onArrive;
+  React.useEffect(() => {
+    if (sceneW === 0) return undefined;
+    const nodePx = (id) => ({ x: BARBER1_NPC_NODES[id].x * sceneW, y: BARBER1_NPC_NODES[id].y * sceneH });
+    if (posNowRef.current === null) {
+      posNowRef.current = nodePx('grooming');
+      pos.setValue(posNowRef.current);
+      nodeRef.current = 'grooming';
+      setPlaced(true);
+    }
+    const targetId = atChair ? 'barberSpot' : 'grooming';
+    if (walkRef.current) { walkRef.current.stop(); walkRef.current = null; }
+    if (reduceMotion) {
+      const target = nodePx(targetId);
+      pos.setValue(target);
+      posNowRef.current = target;
+      nodeRef.current = targetId;
+      edgeRef.current = null;
+      if (targetId === 'barberSpot' && onArriveRef.current) onArriveRef.current();
+      return undefined;
+    }
+    const cur = pos.__getValue();
+    let startNode = nodeRef.current;
+    if (edgeRef.current) {
+      const aPx = nodePx(edgeRef.current.from);
+      const bPx = nodePx(edgeRef.current.to);
+      const da = Math.abs(cur.x - aPx.x) + Math.abs(cur.y - aPx.y);
+      const db = Math.abs(cur.x - bPx.x) + Math.abs(cur.y - bPx.y);
+      startNode = da <= db ? edgeRef.current.from : edgeRef.current.to;
+    }
+    const route = barber1NpcRoute(startNode, targetId);
+    const waypoints = [];
+    const firstPx = nodePx(route[0]);
+    if (Math.abs(cur.x - firstPx.x) + Math.abs(cur.y - firstPx.y) >= 1) waypoints.push(route[0]);
+    for (let i = 1; i < route.length; i++) waypoints.push(route[i]);
+    if (waypoints.length === 0) {
+      nodeRef.current = targetId;
+      edgeRef.current = null;
+      posNowRef.current = nodePx(targetId);
+      if (targetId === 'barberSpot' && onArriveRef.current) onArriveRef.current();
+      return undefined;
+    }
+    let cancelled = false;
+    let legFrameId = null;
+    const startLegAnim = (anim, onDone) => {
+      walkRef.current = anim;
+      if (legFrameId !== null) { cancelAnimationFrame(legFrameId); legFrameId = null; }
+      legFrameId = requestAnimationFrame(() => {
+        legFrameId = null;
+        if (cancelled) return;
+        if (walkRef.current !== anim) return;
+        anim.start(onDone);
+      });
+    };
+    let legIndex = 0;
+    let fromPt = { x: cur.x, y: cur.y };
+    let prevNode = startNode;
+    const step = () => {
+      if (cancelled || legIndex >= waypoints.length) return;
+      const wpNode = waypoints[legIndex];
+      const to = nodePx(wpNode);
+      const dist = Math.abs(to.x - fromPt.x) + Math.abs(to.y - fromPt.y);
+      const legDur = barberLegMs(dist);
+      const strides = Math.max(1, Math.round(legDur / 380));
+      const phaseFrom = stepPhase.__getValue();
+      const dxLeg = to.x - fromPt.x;
+      if (Math.abs(dxLeg) > 4) { const f = dxLeg > 0 ? 1 : -1; if (f !== facingRef.current) { facingRef.current = f; setFacing(f); } }
+      const anim = Animated.parallel([Animated.timing(pos, { toValue: to, duration: legDur, easing: Easing.linear, useNativeDriver: true }), Animated.timing(stepPhase, { toValue: phaseFrom + strides, duration: legDur, easing: Easing.linear, useNativeDriver: true })]);
+      edgeRef.current = { from: prevNode, to: wpNode };
+      startLegAnim(anim, ({ finished }) => {
+        if (!finished || cancelled) return;
+        if (walkRef.current === anim) walkRef.current = null;
+        nodeRef.current = wpNode;
+        posNowRef.current = to;
+        fromPt = to;
+        prevNode = wpNode;
+        legIndex += 1;
+        if (legIndex >= waypoints.length) {
+          edgeRef.current = null;
+          if (wpNode === 'barberSpot' && onArriveRef.current) onArriveRef.current();
+        }
+        step();
+      });
+    };
+    step();
+    return () => { cancelled = true; if (legFrameId !== null) { cancelAnimationFrame(legFrameId); legFrameId = null; } if (walkRef.current) { walkRef.current.stop(); walkRef.current = null; } };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [atChair, sceneW, sceneH, reduceMotion]);
+  React.useEffect(() => () => { if (walkRef.current) { walkRef.current.stop(); walkRef.current = null; } }, []);
+  if (!placed || sceneW === 0) return null;
+  return (
+    <Animated.View pointerEvents={onPersonTap ? 'box-none' : 'none'} style={{ position: 'absolute', width: figW, height: figH, left: -figW / 2, top: -figH, transformOrigin: '50% 100%', transform: [{ translateX: pos.x }, { translateY: pos.y }, { scale: pos.y.interpolate({ inputRange: [Math.round(sceneH * 0.35), Math.max(Math.round(sceneH * 0.35) + 1, sceneH)], outputRange: [0.8, 1.15], extrapolate: 'clamp' }) }, { scaleX: facing }] }}>
+      <NaturalPersonFigure height={figH} shirt="#2e4a38" hair="#191008" skin="#8a5a34" pants="#23272f" apron phase={stepPhase} />
+      {onPersonTap ? <Pressable onPress={onPersonTap} style={styles.talkTapFill} /> : null}
+    </Animated.View>
+  );
+}
+
 /* INTERIORS_INTERIORS1_BARBER_E05_SCENE: the playable
  * barbershop interior -- the approved barbershop artwork
  * as the scene backdrop, the GROCERYLIFE1 / GYMART1 /
@@ -8739,7 +8987,37 @@ function barberLegMs(distPx) {
  * selection state -- no game state, nothing persisted
  * -- and every control below it on its screen is
  * untouched. Render order: art, zones, figure last. */
-function BarbershopScene({ reduceMotion }) {
+/* BARBER1_E12_SCENE: BARBER1 -- the barbershop gains its
+ * haircut, inside the shipped scene above. The scene
+ * takes three new props from the BIZ render (E09): the
+ * player's cash (the picker's gate line only -- the
+ * charge gate itself is the handler's), his persisted
+ * haircut style (E02-E04) and the haircut handler (E05).
+ * The flow: the player walks to the chairs stand as
+ * shipped, taps SIT IN THE BARBER CHAIR in the control
+ * block under the scene (E14), glides the seat spur to
+ * the LEFT chair (E01) and lowers onto it on the PLACE10
+ * sink discipline (raised by the pose drop at the swap,
+ * a solid 350 ms sink, never a fade); the barber (E11)
+ * walks to his spot and the style picker opens; picking
+ * a style charges the $30 through the handler, the
+ * clippers run BARBER1_CUT_MS, and he stands with the
+ * new style on his figure (from the done beat on -- the
+ * figure wears the pre-cut style until the cut lands)
+ * and in the save. Standing up early is always free:
+ * the charge exists only inside the pick. The room's
+ * people are tappable (E13) in TALK1's pattern. The
+ * shipped walk, zones, stands and the customer's loop
+ * are untouched except two named opt-ins: the figure
+ * layer goes "box-none" so the people's tap targets can
+ * take taps (every figure wrapper inside it stays
+ * pointerEvents "none", so no other tap changes hands),
+ * and the area walk stands down while the flow owns the
+ * figure (the guard at the walk effect's head) -- the
+ * flow hands the figure back in exactly the shipped rest
+ * state at the chairs stand, so the walk resumes
+ * untouched. */
+function BarbershopScene({ reduceMotion, cash, hairStyle, onHaircut }) {
   const [sceneW, setSceneW] = useState(0);
   const [area, setArea] = useState(null);
   const sceneH = sceneW > 0 ? Math.round(sceneW * 1376 / 1824) : 0; /* INTERIORS_INTERIORS1_BARBER_E05_ASPECT: 1376/1824, the artwork's own shape (E02). */
@@ -8778,9 +9056,48 @@ function BarbershopScene({ reduceMotion }) {
   const facingRef = useRef(1);
   const [facing, setFacing] = useState(1);
   const restPt = { x: BARBER_FLOOR_NODES[restNode].x * sceneW, y: BARBER_FLOOR_NODES[restNode].y * sceneH };
-  const restScale = peoplePerspScale(sceneH > 0 ? restPt.y / sceneH : 0.9); /* PEOPLE_PEOPLE1_E13_REST_SCALE: the rest figure's E01 perspective scale at its node's depth -- the same value the walking figure's interpolation reaches at this node, so the handoff between them never pops. */
+  const restScale = peoplePerspScale(sceneH > 0 ? restPt.y / sceneH : 0.9);
+  /* BARBER1_E12_CUT_STATE: the haircut flow's state --
+   * scene-local like the selection above, except the one
+   * persisted style, which lives in Game (E04) and
+   * arrives as the hairStyle prop. cutPhase walks the
+   * flow: idle -> toSeat (the glide to the chair) ->
+   * seated (lowered, the barber coming over) -> choosing
+   * (the picker) -> cutting (the clippers) -> done (the
+   * confirmation beat) -> returning (the rise and the
+   * glide back) -> idle. cutPhaseRef mirrors it for the
+   * callbacks and the walk-effect guard, which must read
+   * the phase without re-running. seatRender gates the
+   * seated figure's branch (it outlives 'returning' until
+   * the return glide starts, so the rise renders seated).
+   * preCutStyleId snapshots the worn style as the flow
+   * starts: the figure wears it until the cut lands at
+   * 'done', then wears the hairStyle prop. The sink
+   * (seatSinkY) is PLACE10's discipline on the player's
+   * own figure: raised by ambientSeatDropPx at the swap,
+   * sunk over BARBER1_LOWER_MS, a transform, never an
+   * opacity. Declared here, with the scene's other
+   * derived values, above the walk effect, the flow
+   * functions and the render that read them. */
+  const [cutPhase, setCutPhase] = useState('idle');
+  const cutPhaseRef = useRef('idle');
+  const [seatRender, setSeatRender] = useState(false);
+  const [preCutStyleId, setPreCutStyleId] = useState(null);
+  const [cutMessage, setCutMessage] = useState('');
+  const [barberCalled, setBarberCalled] = useState(false);
+  const seatSinkY = useRef(new Animated.Value(0)).current;
+  const seatAnimRef = useRef(null);
+  const seatCancelRef = useRef(null);
+  const cutTimerRef = useRef(null);
+  const [shopTalk, setShopTalk] = useState(null);
+  const shopTalkCountsRef = useRef({});
+  const seatPt = { x: BARBER1_SEAT.x * sceneW, y: BARBER1_SEAT.y * sceneH };
+  const seatScale = peoplePerspScale(sceneH > 0 ? BARBER1_SEAT.y : 0.9);
+  const displayStyle = barber1StyleById(cutPhase === 'toSeat' || cutPhase === 'seated' || cutPhase === 'choosing' || cutPhase === 'cutting' ? (preCutStyleId || hairStyle) : hairStyle);
+  const setCutPhaseBoth = (p) => { cutPhaseRef.current = p; setCutPhase(p); }; /* PEOPLE_PEOPLE1_E13_REST_SCALE: the rest figure's E01 perspective scale at its node's depth -- the same value the walking figure's interpolation reaches at this node, so the handoff between them never pops. */
   React.useEffect(() => {
     if (sceneW === 0) return undefined;
+    if (cutPhaseRef.current !== 'idle') return undefined; /* BARBER1_E12_EFFECT_GUARD: while the haircut flow owns the figure (E12), the area walk stands down -- the seat glide, the seated render and the return glide drive pos themselves through seatAnimRef, and taps cannot change area (the zone guard, E13). The flow's end state is exactly the shipped rest state (restNode and nodeRef 'chairs', pos on the stand, walking false), so the next area change resumes this walk untouched. */
     const targetId = area || 'home';
     const nodePx = (id) => ({ x: BARBER_FLOOR_NODES[id].x * sceneW, y: BARBER_FLOOR_NODES[id].y * sceneH });
     if (posNowRef.current === null) {
@@ -8858,6 +9175,179 @@ function BarbershopScene({ reduceMotion }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [area, sceneW, sceneH]);
   React.useEffect(() => () => { if (walkRef.current) { walkRef.current.stop(); walkRef.current = null; } }, []);
+  /* BARBER1_E12_CLEANUP: the flow's own animation, glide
+   * and timers die with the scene, like the walk's
+   * (the shipped cleanup directly above). */
+  React.useEffect(() => () => { if (seatCancelRef.current) { seatCancelRef.current(); seatCancelRef.current = null; } if (seatAnimRef.current) { seatAnimRef.current.stop(); seatAnimRef.current = null; } if (cutTimerRef.current) { clearTimeout(cutTimerRef.current); cutTimerRef.current = null; } }, []);
+  /* BARBER1_E13_TALK_DISMISS: the shop bubble clears
+   * itself TALK1_DISMISS_MS after the tap that raised
+   * it -- TALK1's own dismiss discipline (E05 there) at
+   * its own constant; a new tap replaces the bubble and
+   * restarts the clock. */
+  React.useEffect(() => {
+    if (!shopTalk) return undefined;
+    const t = setTimeout(() => setShopTalk(null), TALK1_DISMISS_MS);
+    return () => clearTimeout(t);
+  }, [shopTalk]);
+  /* BARBER1_E13_TAP_PERSON: TALK1's tap handler (E05
+   * there) in the shop's own state: a tap walks the
+   * person's rotation count through his pool
+   * (talkPickLine) and raises the bubble; it touches no
+   * actor, no animation and no walk target -- a tapped
+   * person keeps doing exactly what he was doing. */
+  const shopTapPerson = (id, pool) => {
+    if (!pool || pool.length === 0) return;
+    const n = shopTalkCountsRef.current[id] || 0;
+    shopTalkCountsRef.current[id] = n + 1;
+    const line = talkPickLine(pool, n);
+    if (line) setShopTalk({ id: id, line: line });
+  };
+  const barberArrived = () => { if (cutPhaseRef.current === 'seated') setCutPhaseBoth('choosing'); };
+  /* BARBER1_E12_GLIDE: the seat spur, walked on pos with
+   * the shipped leg discipline (barberLegMs, an integer
+   * number of strides per leg, the facing flip at each
+   * leg's start) through the deferred start
+   * (PEOPLEDOOR1F): setWalking flips the walking view in
+   * the same tick the first leg is set up, so the leg's
+   * animation starts one frame later, re-checking that
+   * it is still the registered glide. Waypoints are
+   * pixel points, not graph nodes -- the spur is the
+   * scene's private business, exactly as the ambient
+   * actor's seat spur is its own (SIT1 E01/E02). The
+   * glide registers its cancel in seatCancelRef for the
+   * cleanup (above). */
+  const glideTo = (targets, done) => {
+    let cancelled = false;
+    let frameId = null;
+    let idx = 0;
+    let fromPt = posNowRef.current ? { x: posNowRef.current.x, y: posNowRef.current.y } : { x: seatPt.x, y: seatPt.y };
+    const step = () => {
+      if (cancelled) return;
+      if (idx >= targets.length) { if (done) done(); return; }
+      const to = targets[idx];
+      const dist = Math.abs(to.x - fromPt.x) + Math.abs(to.y - fromPt.y);
+      const legDur = barberLegMs(dist);
+      const strides = Math.max(1, Math.round(legDur / 380));
+      const phaseFrom = stepPhase.__getValue();
+      const dxLeg = to.x - fromPt.x;
+      if (Math.abs(dxLeg) > 4) { const f = dxLeg > 0 ? 1 : -1; if (f !== facingRef.current) { facingRef.current = f; setFacing(f); } }
+      const anim = Animated.parallel([Animated.timing(pos, { toValue: to, duration: legDur, easing: Easing.linear, useNativeDriver: true }), Animated.timing(stepPhase, { toValue: phaseFrom + strides, duration: legDur, easing: Easing.linear, useNativeDriver: true })]);
+      seatAnimRef.current = anim;
+      frameId = requestAnimationFrame(() => {
+        frameId = null;
+        if (cancelled) return;
+        if (seatAnimRef.current !== anim) return;
+        anim.start(({ finished }) => {
+          if (!finished || cancelled) return;
+          if (seatAnimRef.current === anim) seatAnimRef.current = null;
+          posNowRef.current = to;
+          fromPt = to;
+          idx += 1;
+          step();
+        });
+      });
+    };
+    seatCancelRef.current = () => { cancelled = true; if (frameId !== null) { cancelAnimationFrame(frameId); frameId = null; } if (seatAnimRef.current) { seatAnimRef.current.stop(); seatAnimRef.current = null; } };
+    setWalking(true);
+    step();
+  };
+  /* BARBER1_E12_SIT: SIT, tapped at the chairs stand
+   * (the control block's gate, E14): the barber is
+   * called, the player glides stand -> lane -> seat, and
+   * at the seat the sink is set BEFORE the seated branch
+   * flips (the PLACE10 discipline), so the first seated
+   * frame already stands raised by the full pose drop
+   * with head and torso on the standing figure's lines;
+   * the 350 ms sink then lowers him onto the cushion.
+   * Under reduceMotion he steps to the seat and is
+   * simply seated, the scenes' own rule. */
+  const startSit = () => {
+    if (cutPhaseRef.current !== 'idle' || walking || restNode !== 'chairs') return;
+    SkyAudio.skyTap();
+    setCutMessage('');
+    setShopTalk(null);
+    setPreCutStyleId(hairStyle);
+    setBarberCalled(true);
+    setCutPhaseBoth('toSeat');
+    const viaPx = { x: BARBER1_SEAT_VIA.x * sceneW, y: BARBER1_SEAT_VIA.y * sceneH };
+    if (reduceMotion) {
+      pos.setValue(seatPt);
+      posNowRef.current = seatPt;
+      setSeatRender(true);
+      setCutPhaseBoth('seated');
+      return;
+    }
+    glideTo([viaPx, seatPt], () => {
+      seatSinkY.setValue(-ambientSeatDropPx(figH));
+      setWalking(false);
+      setSeatRender(true);
+      setCutPhaseBoth('seated');
+      const sink = Animated.timing(seatSinkY, { toValue: 0, duration: BARBER1_LOWER_MS, easing: Easing.inOut(Easing.quad), useNativeDriver: true });
+      seatAnimRef.current = sink;
+      sink.start(({ finished }) => { if (seatAnimRef.current === sink) seatAnimRef.current = null; });
+    });
+  };
+  /* BARBER1_E12_CHOOSE: picking a style is the charge
+   * point (E05): the handler's plan decides -- refused,
+   * the message shows and the player stays seated,
+   * unpaid; paid, the clippers run BARBER1_CUT_MS on a
+   * plain timer (a wait, not a motion), the done beat
+   * shows the confirmation line with the style's name,
+   * and the flow stands him up. */
+  const chooseStyle = (styleId) => {
+    if (cutPhaseRef.current !== 'choosing') return;
+    const plan = onHaircut ? onHaircut(styleId) : { ok: false, message: '' };
+    if (!plan.ok) { if (plan.message) setCutMessage(plan.message); return; }
+    setCutMessage('');
+    setCutPhaseBoth('cutting');
+    cutTimerRef.current = setTimeout(() => {
+      cutTimerRef.current = null;
+      setCutPhaseBoth('done');
+      setCutMessage('Fresh cut: ' + barber1StyleById(styleId).name + ' \u2014 $' + BARBER1_CUT_PRICE + ' paid. Looking sharp!');
+      cutTimerRef.current = setTimeout(() => { cutTimerRef.current = null; standUp(); }, BARBER1_DONE_MS);
+    }, BARBER1_CUT_MS);
+  };
+  /* BARBER1_E12_STAND: standing up -- from the picker
+   * (free: no pick, no charge) or at the flow's end. The
+   * rise mirrors the lower back to head-alignment, the
+   * seated branch hands the figure to the walking view
+   * on the seat point itself (the same point, so the
+   * handoff cannot pop), and the glide walks him back
+   * lane -> stand, landing in exactly the shipped rest
+   * state. The barber is released at the same tap: he
+   * walks back to his post while the player rises. */
+  const standUp = () => {
+    const phase = cutPhaseRef.current;
+    if (phase !== 'seated' && phase !== 'choosing' && phase !== 'done') return;
+    if (cutTimerRef.current) { clearTimeout(cutTimerRef.current); cutTimerRef.current = null; }
+    if (seatAnimRef.current) { seatAnimRef.current.stop(); seatAnimRef.current = null; }
+    setBarberCalled(false);
+    const standPx = { x: BARBER_FLOOR_NODES.chairs.x * sceneW, y: BARBER_FLOOR_NODES.chairs.y * sceneH };
+    if (reduceMotion) {
+      pos.setValue(standPx);
+      posNowRef.current = standPx;
+      seatSinkY.setValue(0);
+      setSeatRender(false);
+      setCutPhaseBoth('idle');
+      return;
+    }
+    setCutPhaseBoth('returning');
+    const rise = Animated.timing(seatSinkY, { toValue: -ambientSeatDropPx(figH), duration: BARBER1_LOWER_MS, easing: Easing.inOut(Easing.quad), useNativeDriver: true });
+    seatAnimRef.current = rise;
+    rise.start(({ finished }) => {
+      if (!finished) return;
+      if (seatAnimRef.current === rise) seatAnimRef.current = null;
+      setSeatRender(false);
+      const viaPx = { x: BARBER1_SEAT_VIA.x * sceneW, y: BARBER1_SEAT_VIA.y * sceneH };
+      glideTo([viaPx, standPx], () => {
+        seatSinkY.setValue(0);
+        nodeRef.current = 'chairs';
+        setRestNode('chairs');
+        setWalking(false);
+        setCutPhaseBoth('idle');
+      });
+    });
+  };
   return (
     <View style={styles.groceryPanel}>
       <View
@@ -8872,7 +9362,7 @@ function BarbershopScene({ reduceMotion }) {
                 key={a.id}
                 accessibilityRole="button"
                 accessibilityLabel={a.label}
-                onPress={() => setArea(a.id)}
+                onPress={() => { if (cutPhaseRef.current !== 'idle') return; setShopTalk(null); setArea(a.id); }} /* BARBER1_E13_ZONE_GUARD: while the haircut flow owns the figure (E12), a zone tap does nothing -- the player is in the chair, and the flow's own controls (E14) are the way out; at idle the tap dismisses the shop bubble (TALK1's ground-tap discipline, E06 there) and walks exactly as shipped. */
                 style={[styles.groceryZone, { left: a.zone.x * sceneW, top: a.zone.y * sceneH, width: a.zone.w * sceneW, height: a.zone.h * sceneH, borderColor: 'transparent', backgroundColor: 'transparent' }, area === a.id && styles.groceryZoneSel, area === a.id && { borderWidth: 3, borderColor: '#e3b93c', backgroundColor: 'rgba(227, 185, 60, 0.24)' }]}
               >
                 {area === a.id && (
@@ -8882,21 +9372,84 @@ function BarbershopScene({ reduceMotion }) {
                 )}
               </TouchableOpacity>
             ))}
-            <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: sceneW, height: sceneH }}>
-              <SceneAmbientActor sceneW={sceneW} sceneH={sceneH} nodes={BARBER_FLOOR_NODES} routeFor={barberFloorRoute} legMsFor={barberLegMs} stops={[{ node: 'chairs', dwell: 5600, sit: true, seat: { x: 0.565, y: 0.63 } }]} /* SIT_SIT1_E06_BARBER_SEAT: SIT1 -- the chairs stop's seat anchor is the middle barber chair, measured from the room art (chair x 0.50-0.63, seat band y 0.574-0.614); the anchor is the feet point at the chair's footrest whose seated seat line lands mid-band (~0.596). The player's own chairs stand (0.53, 0.72) is untouched. */ /* SIT_SIT3_E04_BARBER_SEAT_ONLY: SIT3 -- the barbershop customer's whole visit is now this seat: the waiting stand stop is gone, the chairs stop is the only stop, dwell unchanged (5600). He walks in through the door, walks the graph to the middle barber chair, sits, stands, and walks out. The seat anchor is SIT1's, unmoved; the player's own chairs stand (0.53, 0.72) is untouched. */ palettes={PEOPLE1_ACTOR_PALETTES} reduceMotion={reduceMotion} figH={ambFigH} />{/* PEOPLE_PEOPLE1_E12_AMBIENT_ACTOR: the room's one ambient customer (E04), walking this scene's own floor graph between its service stands -- rendered in the same figure layer, before the player figure, so the player paints over him if they cross. Decoration only. */}
-              {walking ? (
+            <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, top: 0, width: sceneW, height: sceneH }}>{/* BARBER1_E13_FIGURE_LAYER: the layer goes "box-none" so the people's tap targets inside it (the customer's, E10; the barber's, E11) can take their taps; the layer itself never takes one, and every figure wrapper inside stays pointerEvents "none", so every other tap still falls through to the zones below -- the TALK1 actors' own root discipline, one level up. */}
+              <SceneAmbientActor sceneW={sceneW} sceneH={sceneH} nodes={BARBER_FLOOR_NODES} routeFor={barberFloorRoute} legMsFor={barberLegMs} stops={[{ node: 'chairs', dwell: 5600, sit: true, seat: { x: 0.565, y: 0.63 } }]} seatLowerMs={BARBER1_LOWER_MS} onPersonTap={() => shopTapPerson('customer', BARBER1_CUSTOMER_LINES)} /* BARBER1_E13_ACTOR_PROPS: the barbershop customer takes the actor's lowering sit (PLACE10's opt-in, at the same 350 ms as the player's own lower, E12) -- he stops beside the middle chair and SINKS onto it solid at every frame instead of the shipped instant swap (the ~one-pose-drop head teleport the 2026-12-16 review filed as the seat pop) -- and he becomes tappable (E10) with the shop's customer pool (E01C). The seat anchor, the dwell (5600) and the route are SIT1/SIT3's, unmoved; the bank's call passes neither prop and keeps the shipped swap, exactly as PLACE10 left it. */ /* SIT_SIT1_E06_BARBER_SEAT: SIT1 -- the chairs stop's seat anchor is the middle barber chair, measured from the room art (chair x 0.50-0.63, seat band y 0.574-0.614); the anchor is the feet point at the chair's footrest whose seated seat line lands mid-band (~0.596). The player's own chairs stand (0.53, 0.72) is untouched. */ /* SIT_SIT3_E04_BARBER_SEAT_ONLY: SIT3 -- the barbershop customer's whole visit is now this seat: the waiting stand stop is gone, the chairs stop is the only stop, dwell unchanged (5600). He walks in through the door, walks the graph to the middle barber chair, sits, stands, and walks out. The seat anchor is SIT1's, unmoved; the player's own chairs stand (0.53, 0.72) is untouched. */ palettes={PEOPLE1_ACTOR_PALETTES} reduceMotion={reduceMotion} figH={ambFigH} />{/* PEOPLE_PEOPLE1_E12_AMBIENT_ACTOR: the room's one ambient customer (E04), walking this scene's own floor graph between its service stands -- rendered in the same figure layer, before the player figure, so the player paints over him if they cross. Decoration only. */}
+              <BarberNpcActor sceneW={sceneW} sceneH={sceneH} figH={ambFigH} reduceMotion={reduceMotion} atChair={barberCalled} onArrive={barberArrived} onPersonTap={() => shopTapPerson('barber', BARBER1_BARBER_LINES)} />{/* BARBER1_E13_BARBER_RENDER: the barber (E11) stands in the figure layer between the customer and the player -- at his spot (feet 0.665) he is in front of the customer's chair (0.63) and behind the player's chairs stand (0.72), the room's own depth order. */}
+              {seatRender ? (
+                <View pointerEvents="none" style={{ position: 'absolute', width: figW, height: figH, left: seatPt.x - figW / 2, top: seatPt.y - (figH * (1 + seatScale)) / 2, transform: [{ scale: seatScale }, { scaleX: facing }], justifyContent: 'flex-end' }}>
+                  <Animated.View pointerEvents="none" style={{ transform: [{ translateY: seatSinkY }] }}>
+                    <NaturalPersonFigure height={figH} shirt="#3a86ff" hair={displayStyle.hair} hairLong={displayStyle.hairLong} phase={stepPhase} seated />
+                  </Animated.View>
+                </View>
+              ) : walking ? (
                 <Animated.View pointerEvents="none" style={{ position: 'absolute', width: figW, height: figH, left: -figW / 2, top: -figH, transformOrigin: '50% 100%', transform: [{ translateX: pos.x }, { translateY: pos.y }, { scale: pos.y.interpolate({ inputRange: [Math.round(sceneH * 0.35), Math.max(Math.round(sceneH * 0.35) + 1, sceneH)], outputRange: [0.8, 1.15], extrapolate: 'clamp' }) }, { scaleX: facing }] }}>{/* PEOPLE1F_E04_FEET_PIVOT: the walking figure's perspective scale now pivots at its feet (transformOrigin '50% 100%') and the old extra translateY drift (a hand-tuned compensation for the centre pivot, +0.1 * figH at the back of the room to -0.075 * figH at the front) is gone -- the scale grows the figure upward from the floor point, so the feet track pos.y exactly at every depth instead of resting on a cancellation between two interpolations, and the handoff to the rest figure (whose bottom is the same stand point) never pops. */}
-                  <NaturalPersonFigure height={figH} shirt="#3a86ff" hair="#3a2412" phase={stepPhase} />
+                  <NaturalPersonFigure height={figH} shirt="#3a86ff" hair={displayStyle.hair} hairLong={displayStyle.hairLong} /* BARBER1_E13_PLAYER_HAIR: the walking and rest figures wear the flow's display style (E12) -- the pre-cut style until the cut lands, the saved style from the done beat on; at the shipped default ('classic') the pair is the shipped #3a2412 / short, pixel for pixel. */ phase={stepPhase} />
                 </Animated.View>
               ) : (
                 <View pointerEvents="none" style={{ position: 'absolute', width: figW, height: figH, left: restPt.x - figW / 2, top: restPt.y - (figH * (1 + restScale)) / 2, transform: [{ scale: restScale }, { scaleX: facing }] }}>
-                  <NaturalPersonFigure height={figH} shirt="#3a86ff" hair="#3a2412" phase={stepPhase} />
+                  <NaturalPersonFigure height={figH} shirt="#3a86ff" hair={displayStyle.hair} hairLong={displayStyle.hairLong} /* BARBER1_E13_PLAYER_HAIR: the walking and rest figures wear the flow's display style (E12) -- the pre-cut style until the cut lands, the saved style from the done beat on; at the shipped default ('classic') the pair is the shipped #3a2412 / short, pixel for pixel. */ phase={stepPhase} />
                 </View>
               )}
             </View>
+            {shopTalk && (
+              <View pointerEvents="none" style={styles.talkBubble}>
+                <Text style={styles.talkBubbleText}>{shopTalk.line}</Text>
+              </View>
+            )}{/* BARBER1_E13_BUBBLE: TALK1's speech bubble (E07 there) in its own dress -- the same pill at the scene's bottom centre, shown while shopTalk (E13) holds a line. pointerEvents "none": it can never take a tap from the zones or the controls. Its text is ONE plain Text whose only child is the line string itself -- no nested Text, no value span. */}
           </React.Fragment>
         )}
       </View>
+      {/* BARBER1_E14_CONTROLS: the haircut controls, in
+          normal flow under the scene inside the panel --
+          never an absolute overlay (the VIS2C rule): the
+          SIT button while the player stands at the chairs,
+          the style picker while he sits with the barber
+          beside him, and the flow's own status lines.
+          Button labels are plain text with no emoji
+          prefixes (the NAVFIX1 rule), and every Text
+          carries a plain string or a single expression --
+          no nested Text anywhere. The picker is gated on
+          the cash the BIZ render passes (E09): under the
+          price it shows the need line and the free STAND
+          UP instead of the styles, and the handler's plan
+          (E05) re-checks at the charge point regardless. */}
+      {cutPhase === 'idle' && restNode === 'chairs' && !walking && sceneW > 0 && (
+        <TouchableOpacity style={styles.barber1Btn} onPress={startSit} accessibilityRole="button" accessibilityLabel="SIT IN THE BARBER CHAIR">
+          <Text style={styles.barber1BtnText}>SIT IN THE BARBER CHAIR — HAIRCUT $30</Text>
+        </TouchableOpacity>
+      )}
+      {cutPhase === 'seated' && (
+        <Text style={styles.barber1Note}>The barber is coming over…</Text>
+      )}
+      {cutPhase === 'choosing' && cash >= BARBER1_CUT_PRICE && (
+        <View>
+          <Text style={styles.barber1Note}>Pick your cut — $30, paid to the shop.</Text>
+          <View style={styles.barber1Row}>
+            {BARBER1_STYLES.map((s) => (
+              <TouchableOpacity key={s.id} style={styles.barber1StyleBtn} onPress={() => chooseStyle(s.id)} accessibilityRole="button" accessibilityLabel={s.name}>
+                <Text style={styles.barber1StyleText}>{s.name}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+          <TouchableOpacity style={styles.barber1Btn} onPress={standUp} accessibilityRole="button" accessibilityLabel="STAND UP">
+            <Text style={styles.barber1BtnText}>STAND UP</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+      {cutPhase === 'choosing' && cash < BARBER1_CUT_PRICE && (
+        <View>
+          <Text style={styles.barber1Note}>{'A haircut is $' + BARBER1_CUT_PRICE + ' \u2014 you have $' + cash + '. Earn a little more and come back.'}</Text>
+          <TouchableOpacity style={styles.barber1Btn} onPress={standUp} accessibilityRole="button" accessibilityLabel="STAND UP">
+            <Text style={styles.barber1BtnText}>STAND UP</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+      {cutPhase === 'cutting' && (
+        <Text style={styles.barber1Note}>Clippers buzzing…</Text>
+      )}
+      {cutMessage !== '' && (
+        <Text style={styles.barber1Note}>{cutMessage}</Text>
+      )}
     </View>
   );
 }
@@ -10581,7 +11134,7 @@ function guideArrowChar(angle) {
  * polyline into gold dots for the world renderer. Nothing
  * here moves the player or touches collision, the clock or
  * any economy state -- it only describes a line to draw. */
-const BUILD_LABEL = 'TALK1 · 2026-12-16'; /* TALK1_E00_LABEL (was DEALERARRIVE1 · 2026-12-04): TALK1 -- tap a city person and hear a line (E01-E12 below); label-only here, the build's changes are the TALK1 pieces. */ /* LABELFIX1_E00_LABEL (was HOMELIFE1F2 · 2026-11-19): label-only update ordered by Zabby 2026-12-16 -- the code already contained DEALERARRIVE1 (2026-12-04) but the label was never advanced past HOMELIFE1F2; no logic changed */ /* HOMELIFE1F2_E00_LABEL (was HOMELIFE1F · 2026-11-19) */ /* HOMELIFE1F_E00_LABEL (was HOMELIFE1 · 2026-11-19) */ /* HOMELIFE1_E00_LABEL (was WALKFIX1 · 2026-11-19) */ /* WALKFIX1_E00_LABEL (was IDLEWORK1F · 2026-11-19) */ /* IDLEWORK1F_E00_LABEL (was IDLEWORK1 · 2026-11-19) */ /* IDLEWORK1_E00_LABEL (was HAULING1F · 2026-11-18) */ /* HAULING1F_E00_LABEL (was HAULING1 · 2026-11-18) */ /* HAULING1_E00_LABEL (was HOMEROOMS1 · 2026-11-18) */ /* HOMEROOMS1_E00_LABEL (was HOMEFURNISH1 · 2026-11-18) */ /* HOME_HOMEFURNISH1_E00_LABEL (was PEOPLE2 TEST · 2026-11-16) */ /* PEOPLE2_PEOPLE2MAE_E00_LABEL (was SIT3 · 2026-11-16) */ /* PEOPLE2F_PEOPLE2MAEF_E00_FIX: PEOPLE2MAEF (2026-11-17) -- the occlusion fix on PEOPLE2 TEST; the label is unchanged by design. The pass counter's strip widens so nothing of the server shows below the counter's top edge (E04), seat 5's cutout gains the front table's near chair (E03), and seat 2's cutout gains the back booth's divider panel (E02); the four occluder PNGs are regenerated to match (gen_mae_occluders.py). Everything else is PEOPLE2MAE, byte for byte. */ /* PEOPLE2B_PEOPLE2MAEBIG_E00_NOTE: PEOPLE2MAEBIG (2026-11-17) -- Zabby on the PEOPLE2 preview: 'They to small can u make them bigger', with his scope add ('Add those to the bigger build'): (1) Mae's natural people are sized against the room's own furniture -- the front round table's chairs are the yardstick -- putting the base at 0.205 of the scene height (E02); (2) the diners take the interiors' depth curve, peoplePerspScale by feet-y, smaller at the back of the room and growing toward the front (E03/E05); (3) the server walks her post along the pass counter, pausing at each end and turning with her travel direction, and the counter strip widens to cover her whole walk (E07-E13). The label is unchanged by design; everything outside Mae's is byte-identical, and the four occluder PNGs are regenerated to match (gen_mae_occluders.py). */ /* PEOPLE2S_PEOPLE2SIZE15_E00_NOTE: PEOPLE2SIZE15 (2026-11-17) -- Zabby on the PEOPLE2MAEBIG preview: 'Still not right'. Shown one comparison picture with person silhouettes at the BIG size, 1.5x, 2x and 3x standing in Mae's, he picked '1.5' in his own words: the Mae's natural people are multiplied by exactly 1.5 on the furniture-derived base (0.205 -> 0.3075 of the scene height, E01), and everything the size touches is re-derived at it -- the seated hip lines and furniture cutouts (gen_mae_occluders.py), the server's fixed-point size and her counter strip (E03/E05), and the door drop, which rounds up from here so his head still starts fully under the floor line (E02). The depth curve, her walk, the seats, routes and dwells are PEOPLE2MAEBIG's, unchanged; the label is unchanged by design; everything outside Mae's is byte-identical. */ /* PEOPLE2A_PEOPLE2ALL_E00_NOTE: PEOPLE2ALL (2026-11-17) -- Zabby approved the Mae's natural people in his own words ('That's the size -- use these people in the other businesses'): NaturalPersonFigure rolls out to the other nine interiors -- the shared SceneAmbientActor's customer in every room, the seated customers in the bank/coffee/barbershop (their seat geometry re-derived, E04), the grocery cashier (sunk behind her counter with its cutout strip, E06), and the walking figure in the bank, gym and grocery scenes -- each room sized from its own furniture by the Mae's method (furniture-true base x his 1.5, capped where the room's own gate binds: the seat cushions in the three seat rooms, the rollout ceiling in the stand-only rooms; REPORT.md carries the per-room derivations). Mae's and the city map are byte-identical; every route, dwell, handler, zone and price is unchanged; the label is unchanged by design. New cutouts beside the room art: bank-occ-stand.png, coffee-occ-table.png, grocery-occ-counter.png (gen_people2all_occluders.py). */ /* PEOPLE2AF_PEOPLE2ALLF_E00_NOTE: PEOPLE2ALLF (2026-11-17) -- the fix on PEOPLE2ALL: the six stand scenes' player figures (casino, dealership, coffee, barbershop, cleaning, hauling) take the natural construction at each room's ambFigH size (E01-E06 + the region swaps), the same treatment PEOPLE2ALL gave the bank/gym/grocery players; its brief had named only those three, so the stand scenes' players shipped detailed at 0.15 beside the big natural customers -- the parent's live demo check caught the mismatch in the coffee shop. Nothing else changes; the label is unchanged by design. */ /* PEOPLE2P_PEOPLE2PLACE_E00_NOTE: PEOPLE2PLACE (2026-11-17) -- Zabby on the rollout preview, in his own words: fix anyone standing on booth seats or overlapping furniture incorrectly in Mae's Place, feet on the floor when walking, seated customers sitting naturally with legs hidden behind tables, and check the other businesses the same way. The fix is walking occluders, not a size change: four new cutouts from Mae's own artwork (E01) repaint the furniture over a walking diner only while his feet are north of that furniture's base line (E02/E03) -- the middle booth's bench for seat 2, the back booth's divider post and the middle table's east end for his approach, the front booth structure's east strip for seat 1, the front round table's group for seats 3 and 4 and the south-west chair for seats 1, 2 and 5. The seated geometry and the server strip were re-audited at the current 0.3075 size and hold; the other nine rooms were audited the same way and stay byte-identical except for a named barbershop grooming-route residual that needs a graph extension, not a cutout. Nothing else changes; the label is unchanged by design. */ /* PEOPLE2Q_PEOPLE2PLACE2_E00_NOTE: PEOPLE2PLACE2 (2026-11-17) -- Zabby on the PEOPLE2PLACE rollout preview, in his own words: one more placement pass, on Mae's Place and the Coffee Shop only. (1) Mae's seat 3's approach lane moves east into the open floor beside the middle booth (E05/E06), so his walk no longer grazes the bench's front corner on the way to the back table. (2) A band cutout from Mae's own artwork (E01/E02) covers a walker's legs over the front table's two south chairs in the band between the shipped group gate's end and the chairs' base line, where PEOPLE2PLACE's clip could not reach. (3) The coffee customer's seat approach gains two via points (E07-E09) so he walks around the seat table's east chair and arrives at his seat from the aisle instead of clipping across that chair. Sizes, seats, dwells, counts, menu, sound and handlers are unchanged; every other room is byte-identical; the label is unchanged by design. */ /* PEOPLE2R_PEOPLE2PLACE3_E00_NOTE: PEOPLE2PLACE3 (2026-11-17) -- Zabby on the PEOPLE2PLACE2 preview, in his own words: one final polish, Mae's Place and the Coffee Shop only, keep the look and the size. (1) The three booth-bound diners (seats 0, 1, 2) stop walking their seat columns down the west side -- seat 1's column planted his feet on the middle booth's bench front, uncovered, and seat 0's did the same at the front booth -- and take the open aisle lane at x 0.40 like seat 3 (E04), turning beside their booth and stepping west into the seat; four new gated cutouts from Mae's own artwork (E01/E02) cover the crossings the lane and step-ins make (the front booth's bench, the back table's disc and west chair, the back booth's bench), and the walk-piece lists follow the routes (E03). (2) The coffee customer's approach (E05) runs past his seat's column to the chairs' west side, turns beside them, and steps into his seat from the side, so his whole figure clears the east chair's seat pan instead of striding over its edge. Sizes, seats, dwells, counts, menu, sound and handlers are unchanged; every other room is byte-identical; the label is unchanged by design. */ /* PEOPLE2S_PEOPLE2PLACE4_E00_NOTE: PEOPLE2PLACE4 (2026-11-17) -- Zabby on the PLACE3 preview, in his own words: one more pass, then a clearer preview; his test: 'You should be able to follow the customer's feet along the floor, see them turn beside the chair or booth, and see them settle into the seat.' Three fixes, Mae's Place and the Coffee Shop only. (1) The front-table diners (seats 3, 4, 6) stop crossing the front table's south chairs: they take the open east aisle at x 0.595, per Zabby's direction ('Mae's has a clear aisle on the right. I'd have customers use it, then turn beside their seats'), turn beside their seats and step in (E02); seat 6 takes the front-table walk pieces for the first time, so its step-in over its own chair reads covered instead of crossed (E03). Seat 5 keeps its shipped column -- its seat point stands inside its own chair's footprint, so no aisle reaches it without crossing another chair; its covered step-in is the cleanest route the room allows (the PLACE4 report carries the proof). (2) Every Mae's walking-occluder gate goes binary in effect (E01A-E01J): the fade window shrinks from 0.004-0.020 of the scene height to 0.002, ending exactly at each piece's base line, so a walker behind furniture is covered at full strength until the line and fully solid in front of it -- the back-booth ghost of the PLACE3 frames cannot form. The new gate is at or above the old at every feet position, so no covered point loses cover. (3) The coffee customer's first via moves west and south (E04), so his walk line rounds the small centre tables' west side with his whole stride clear of both tabletops instead of clipping the nearer table's corner. Sizes, seats, dwells, counts, menu, sound and handlers are unchanged; every other room is byte-identical; the label is unchanged by design. */ /* PEOPLE2T_PEOPLE2PLACE5_E00_NOTE: PEOPLE2PLACE5 (2026-11-17) -- Zabby on the PLACE4 preview, in his own words: 'the way they walk up to the seats still looks weird to me... I want to see them walk on the open floor, go around the furniture, turn beside their chair or booth, and sit with their legs tucked under the table.' Two defects, verified on the PLACE4 recording frames. (1) Mae's, frame maes/f0208.jpg: a diner's legs stride across the front table's south chairs while his upper body is hidden behind the front-table occluders -- cross-actor cover: a walk piece paints over every walker rendered before its owner, so a diner south of the table on the x 0.40 lane or seat 5's column is painted over by a front-table seat's piece while his legs stride on below it. The room takes ONE aisle: seats 0, 1, 3, 4, 5 and 6 walk the east aisle at x 0.605, east of every front-table mask, so no piece can cover their heads or torsos south of the table (E01); seat 5 leaves its column for the same aisle, its step-in covered by its own pieces the whole way; seat 2 takes x 0.38, west of the back-table seated cutout that split its figure on the old lane, and gains the middle-bench piece for the closer pass (E02); seat 3 gains the same piece for its step-in over the bench's south-east corner (E03). (2) Coffee, frame coffee/f0132.jpg: the customer's legs paint over his own chair's seat and back on the final side step. His approach is re-plotted (E07): further west around the centre tables, a turn south of the chairs in his seat's own column, and a straight settle north into the chair, with two gated walking cutouts (E04-E06, E09) repainting the table rim and the chair pans over his legs as he settles, so the legs arrive tucked under the table. Sizes, seats, dwells, counts, menu, sound and handlers are unchanged; every other room is byte-identical; the label is unchanged by design. One named impossibility stands at the door itself (the report carries the frame evidence): in the first/last ~0.4 s at the door point, a front-table piece can still cover an entering diner's head when another diner is mid-approach -- the same pixels serve both, the doorway is drawn on the door point, and no route or gate in this build separates them. */ /* PEOPLE2U_PEOPLE2PLACE6_E00_NOTE: PEOPLE2PLACE6 (2026-11-17) -- the final placement pass, ordered by Zabby in his own words on the PLACE5 preview: 'we've spent a lot of time on this, so I want this to be the final pass... I'm happy with the size of the people. Please keep that size and fix these two spots from the latest clip.' (1) Mae's, frames maes/f0266.jpg and f0280.jpg: the red-shirt diner (seat 0) steps into the front booth with his thighs crossing the middle booth's bench cushion UNCOVERED -- his feet are past that bench's base line, so the shipped legs test filed it as an in-front lean; on screen his legs end at the cushion's top edge and he reads as stepping onto the bench. His lane moves to seat 2's proven x 0.38 (E02), so he stops on open floor beside the booth and makes a short step-in, and the middle bench's own cutout on a second, later gate (E01/E03) covers the step-in the whole way. The same construction hid seat 1's step-in over the BACK booth's cushion, uncovered the same way; the back bench's cutout on a second gate covers his. Seat 2 was measured clean and is untouched. (2) Coffee, frames coffee/f0120-f0140.jpg: the customer's diagonal and settle crossed the foreground cane chair's backrest uncovered -- a through-the-chair read PLACE5 had only bounded as a brush. His middle via moves east to (0.298, 0.840) (E05), so the approach passes east of the chair with floor between figure and chair, and one new gated cutout of the chair's own east post (E04/E06) covers the settle's west stride, which passes behind the post in the seat's own column. Sizes, seats, dwells, counts, menu, sound and handlers are unchanged; the shared actor is byte-identical; every other room is byte-identical; the label is unchanged by design. The door-window cover at Mae's door point (PLACE5's named impossibility) is unchanged and does not grow; seat 2's lane brush past the back bench's end cap is PLACE5 geometry, unchanged, and named in the report. */ /* PEOPLE2W_PEOPLE2PLACE8_E00_NOTE: PEOPLE2PLACE8 (2026-11-17) -- Mae's Place only, ordered by Zabby (tap + his own words: 'Yes -- fix that fade at the booth') on the PLACE7 preview: at ~0:08-0:09 the blue-shirt diner fades as he steps into the middle booth -- his whole figure goes semi-transparent, booth and wall show through him, and the turn-and-sit never reads. Parent-verified on the recording frames (f0066 solid, f0074 ghost, f0082 solid) and measured: the standing and seated shirt boxes cross through each other over ~300 ms with neither opaque. Root cause: not a walk piece -- MaeDinerActor hands off between the standing walker and the seated figure with a 350 ms linear crossfade (MAE_DINE_FADE_MS), and the two poses only partly overlap, so every point covered by one pose alone shows the room through it at fractional opacity, at every sit and every rise, at every seat. PLACE4's binary gates were the pieces' feet gates, a different opacity; the raster suites model cover as binary at full opacity and treat the fade as a dead interval, so none of them ever modeled the blend. The fix is one constant (E01): the crossfade becomes a cut, solid standing figure to solid seated figure between two painted frames; maeDineIsSeatedAt reads the same constant, so the mirror stays in step. Coffee is byte-identical this pass; sizes, seats, dwells, lanes, pieces and the label are unchanged by design. */ /* PEOPLE2Y_PEOPLE2PLACE10_E00_NOTE: PEOPLE2PLACE10 (2026-11-17) -- the final seating pass over Mae's Place AND the Coffee Shop, ordered by Zabby in his own words on the PLACE9 preview (red off the left bench; blue visible and seated on the bench, not sliding under the table or fading; coffee around the front chair and seated without passing through it; sizes and rooms unchanged). The audit found two defects the shipped suite never modelled. (1) Coffee's sit was an INSTANT SWAP -- the shared ambient actor flips walking to seated in one render and the poses differ by the seated construction's own drop (~41 px at sceneH 637, ~59 at 900), the pop class PLACE9 cured at Mae's; coffee now takes the same solid treatment through an opt-in seatLowerMs on the shared actor (E01-E11 of PLACE10): raised by exactly the drop at the swap, a 350 ms sink onto the cushion, the shipped dwell, a mirrored rise -- a transform, never an opacity; scenes that pass nothing (bank, barbershop included) keep the shipped swap and behaviour. (2) Mae's diners painted in seat-INDEX order, not depth order, so the back booth's own cutout and walk pieces repainted over the blue-shirt customer's head and chest while he sat (the furniture stands behind him) and the middle booth's piece crossed the red-shirt customer's torso; the scene now builds its diners in seat-depth order (E12), back of the room first, and a diner is covered only by diners seated in front of him. Routes, gates, sizes, dwells, the seated constructions and the other eight rooms are unchanged by design. */ /* PEOPLE2Z_PEOPLE2PLACE11_E00_NOTE: PEOPLE2PLACE11 (2026-11-18) -- Mae's Place only, ordered by Zabby in his own words on the PLACE10 preview: fix blue's path around the middle table and red's feet at the booth (parent frame-checked on the PLACE10 recording: at f0062-f0068 blue walks west from the corridor toward his booth and his legs cross the middle round table's disc and base; at f0024 red's feet land right at the front booth's base/plinth during his step-in). Two approach routes change; nothing else. (1) BLUE (seat 1) rides the corridor further north and walks west on open floor at feet 0.60, through the gap north of the middle table's disc, to a stop beside his booth, then steps in and lowers as shipped (E03-E08) -- his shoe and stride stay off every table disc, chair and bench for the whole approach, and he stays fully visible (the PLACE10 depth order stands). (2) RED (seat 0) leaves the corridor at feet 0.74, walks west on the open floor south of the front table to a stop at (0.26, 0.74) beside the booth's south-east corner, and steps in diagonally from the floor (E03-E08); a third gate variant of the middle bench's art covers his hip's crossing at that bench's corner on the way in (E01/E02), so his feet are on open floor at the stop and inside the booth's footprint only within the final step, entering across its southern floor strip and moving north into his seat. The west latitude is the highest that keeps his head wholly clear of the front-table diner's seated figure in the seat-cycle worst case (0.40 of his head covered at feet 0.76; the shipped 0.016 at 0.74). Each via route splits the shipped legIn2 across its legs in proportion to span, the last leg taking the remainder, so every walk-in total, the mirror and every cycle period are the shipped ones to the millisecond. Sizes, seats, dwells, the sink, coffee and the other eight rooms are unchanged by design; the label is unchanged. */ /* PEOPLE2AA_PEOPLE2PLACE12_E00_NOTE: PEOPLE2PLACE12 (2026-11-18) -- Mae's Place only, ordered by Zabby in his own words on the PLACE11 preview: 'fix red's seated feet and make blue's sit clear' (parent frame-checked on the PLACE11 recording: in the seated end state red's shoe line lands on the front bench's edge/plinth, and blue's stop at (0.395, 0.60) stands inside the middle-table cluster with the neighbouring diner immediately beside him, so his turn and lowering are swallowed). Two fixes; nothing else. (1) RED (seat 0): his walk is PLACE11's and does not change; his SEATED figure is placed 0.068 of the scene height further south (E02-E06), so the lowering lands with his hip still on his cushion (hip line 0.709 at scene height 637, 0.710 at 900, inside the cushion band 0.644-0.715) but his shoe line at 0.788 -- on the open floor SOUTH of the bench front's drawn face (its south edge at 0.780), like a real seated person. The sink's rest value displays as the offset through an interpolation whose raised end is the shipped value, so the PLACE9 head-alignment at the handoff is exact and the descent is one continuous 350 ms glide; the plate and the seat cutouts stay pixel-locked, as shipped. (2) BLUE (seat 1): his stop moves east on the same open-floor latitude, from (0.395, 0.60) to (0.44, 0.60) (E01), into the clear gap between the middle-table diners: at the stop his drawn body box overlaps no other diner's body box in either pose at either scene size (the PLACE11 stop overlapped the middle-table diner's standing torso by 0.0027 of the scene); his step-in re-aims from the new stop over the same span total, so the leg split is 808 + 462 + 462 = 1732 and every walk-in total, the mirror and every cycle period are the shipped ones to the millisecond. This note supersedes the seat-1 stop point in the PLACE11 note above. Sizes, seats, dwells, gates, the sink's timings, coffee and the other eight rooms are unchanged by design; the label is unchanged. */ /* PEOPLE2AB_PEOPLE2PLACE13_E00_NOTE: PEOPLE2PLACE13 (2026-11-18) -- Mae's Place only, ordered by Zabby in his own words on the PLACE12 preview: 'one more pass: red further into the aisle, blue seated into the booth' (parent frame-checked on the PLACE12 recording: red's seated feet clear the bench front's face by only ~5 px at scene height 637, so at a glance they still merge with the bench's base; blue reads as standing in front of the middle booth through his whole seated dwell -- full height, straight legs fully visible, nothing of the booth covering him). Two seated-pose fixes; every walk, stop, step-in, dwell and cycle period is PLACE12's to the millisecond. (1) RED (seat 0): his seated offset rises from 0.068 to 0.072 (E04), the top of the window PLACE12's note derives -- the lowering now lands with his shoe line at 0.7922 at both reference sizes, 0.0122 of the scene height clear of the bench front's drawn south face (0.780), his hip line at 0.7138 / 0.7145, still on the cushion (band 0.644-0.715). The 0.020 clearance the eye asks for cannot be had with the hip on the cushion: the hip line is the shoe line minus one shin, so it would land at 0.7216 / 0.7223, south of the cushion's front edge (0.715) -- off the cushion, perched past its lip; this pass takes the window's top and its report says so plainly. (2) BLUE (seat 1): he gains the seated cutout his booth never had (E01/E02): a cutout of the middle bench's own front (mae-occ-seat-midbooth.png -- the bench art's lower rows, cropped from the shipped walk cutout of the same bench), clipped at 0.5765, below his seated hip line (0.5554 / 0.5561), so the bench front repaints over his shins once seated the way the back booth's cutout covers seat 2's -- measured coverage of the drawn shin box 0.7200 / 0.7297 against seat 2's 0.7147 / 0.7262, with zero coverage of his head or torso at any lowering tick. His pose does not move: the art requires no shift -- his hip already rests on the middle cushion (band 0.552-0.608) and his shoe line (0.63) already stands inside the booth, 0.022 north of its base line (0.652), never on the aisle floor; what was missing was the furniture in front of his legs, and the cutout is that furniture. His stop, step-in, lowering and served plate are PLACE12's exactly (the plate stays pixel-locked outside the sink wrapper and paints above the cutout, as shipped). Sizes, seats, dwells, gates, the sink's timings, coffee and the other eight rooms are unchanged by design; the label is unchanged. */ /* PEOPLE2X_PEOPLE2PLACE9_E00_NOTE: PEOPLE2PLACE9 (2026-11-17) -- Mae's Place only, ordered by Zabby (tap + his own words: 'Yes -- make the sit a real lowering, show both') on the PLACE8 preview: the ghost is gone but the sit now POPS -- the 1 ms handoff swaps the standing pose for the seated pose in a single frame, and the two poses differ in height by the seated construction's own drop ((thighLen + 1) x seatScale: 51 px at sceneH 637, 72 at 900), so his head teleports down the full drop at once. The fix is a lowering by MOTION, never by blending (MAE_DINE_FADE_MS stays 1 and the alpha test still paints zero fractional frames): the seated figure is snapped up by exactly the drop while still invisible, the shipped cut swaps at head-and-torso alignment (the poses share their whole above-hip construction, so the overlap there is exact), and a new MAE_DINE_LOWER_MS = 350 timing sinks him onto the cushion, solid at every painted frame, feet landing exactly on the seat point; the rise mirrors it. maeDineIsSeatedAt reads the lower constant in both formulas, so the mirror stays in step and the eat dwell is untouched. Sizes, seats, lanes, pieces, the seated construction, the server and coffee are unchanged by design. */ /* PEOPLE2V_PEOPLE2PLACE7_E00_NOTE: PEOPLE2PLACE7 (2026-11-17) -- Mae's Place only, ordered by Zabby in his own words on the PLACE6 preview: at 1-3 s the blue-shirt diner walks past the front round table and his head and shirt disappear while his legs keep moving -- 'looks like he walks under the table.' Parent-verified on the recording frames: a front-table owner's walking piece paints over him in the open aisle -- the pieces gate on their owner's feet, but their masks repaint the furniture over any earlier walker standing in them, and the shipped door diagonal and lanes ran through the front-table masks' band. The room takes ONE east corridor: the door point moves to x 0.66 (E02) and every approach lane to x 0.64 (E06), east of every front-table mask, so a walker's whole body stays visible in the open aisle and furniture covers him only where he is actually behind it; seat 2's step-in gains a cutout of the back table's north-east chair back (E01/E03/E04, mae-occ-walk-backchair.png from Mae's own art). PLACE5's named door impossibility is retired -- it rested on the door point standing inside the masks' band. Coffee is byte-identical this pass; sizes, seats, dwells, seated geometry and the label are unchanged by design. */ /* SIT_SIT3_E00_LABEL (was SIT2 · 2026-11-16) */ /* SIT_SIT2_E00_LABEL (was SIT1 · 2026-11-16) */ /* SIT_SIT1_E00_LABEL (was PEOPLEDOOR1F · 2026-11-16) */ /* PEOPLEDOOR_PEOPLEDOOR1F_E00_LABEL (was PEOPLEDOOR1 · 2026-11-16) */ /* PEOPLEDOOR_PEOPLEDOOR1_E00_LABEL (was MAESDOOR1 · 2026-11-16) */ /* MAESDOOR1_E01_LABEL (was PEOPLE1F · 2026-11-16) */ /* PEOPLE1F_E01_LABEL (was PEOPLE1 · 2026-11-16) */ /* PEOPLE_PEOPLE1_E01_LABEL (was INTERIORS1 · 2026-11-16) */ /* INTERIORS_INTERIORS1_E01_LABEL (was BANKART1F2 · 2026-11-16) */ /* BANK_ART_BANKART1F2_E01_LABEL (was BANKART1F · 2026-11-16) */ /* BANK_ART_BANKART1F_E01_LABEL (was BANKART1 · 2026-11-16) */ /* BANK_ART_BANKART1_E01_LABEL (was GYMART1 · 2026-11-16) */ /* GYM_ART_GYMART1_E01_LABEL (was GROCERYLIFE1 · 2026-11-16) */ /* GROCERY_LIFE_GROCERYLIFE1_E01_LABEL (was GROCERIES2ART · 2026-11-16) */ /* GROCERIES_GROCERIES2ART_E01_LABEL (was GROCERIES1V · 2026-11-16) */ /* GROCERIES_GROCERIES1V_E01_LABEL (was GROCERIES1F · 2026-11-15) */ /* GROCERIES_GROCERIES1F_E01_LABEL (was GROCERIES1 · 2026-11-15) */ /* GROCERIES_GROCERIES1_E01_LABEL (was PAYFEEL1 · 2026-11-15) */ /* PAY_FEEL_PAYFEEL1_E01_LABEL (was CITYNIGHT1C · 2026-11-15) */ /* CITY_NIGHT_CITYNIGHT1C_E01_LABEL (was CITYNIGHT1B · 2026-11-15) */ /* CITY_NIGHT_CITYNIGHT1B_E01_LABEL (was CITYNIGHT1 · 2026-11-15) */ /* CITY_NIGHT_CITYNIGHT1_E01_LABEL (was MAESPLACE_FIX2 · 2026-11-15) */ /* MAES_FIX_MAESPLACE_FIX2_E01_LABEL (was MAESPLACE_JUICE1 · 2026-11-15) */ /* MAES_JUICE_MAESPLACE_JUICE1_E01_LABEL (was CITYLIFE1 · 2026-11-15) */ /* CITY_LIFE_CITYLIFE1_E01_LABEL (was DOORFLOW1 · 2026-11-15) */ /* DOOR_FLOW_DOORFLOW1_E01_LABEL (was LOOPFIX1 · 2026-11-13) */ /* LOOP_FIX_LOOPFIX1_E01_LABEL (was BANKARRIVE1 · 2026-11-13) */ /* BANK_CAR_BANKARRIVE1_E01_LABEL (was CASINOCAR1 · 2026-11-13) */ /* CASINO_CAR_CASINOCAR1_E01_LABEL (was MAECAR1 · 2026-11-13) */ /* MAE_CAR_MAECAR1_E01_LABEL (was DOORVISIT3 · 2026-11-13) */ /* CITY_DOORS_DOORVISIT3_E01_LABEL (was DOORVISIT2F · 2026-11-13) */ /* CITY_DOORS_DOORVISIT2F_E01_LABEL (was DOORVISIT2 · 2026-11-13) */ /* MAES_LIVE_MAELIVE5_E01_LABEL (was MAELIVE4 · 2026-11-13) */ /* MAES_LIVE_MAELIVE4_E01_LABEL (was MAELIVE3 · 2026-11-13) */ /* MAES_LIVE_MAELIVE3_E01_LABEL (was MAELIVE2 · 2026-11-13) */ /* MAES_LIVE_MAELIVE2_E01_LABEL (was MAELIVE1 · 2026-11-13) */ /* MAES_LIVE_MAELIVE1_E01_LABEL (was LIVING2B · 2026-11-12) */ /* LIVING_CITY_LIVING2B_E01_LABEL (was LIVING2 · 2026-11-12) */ /* LIVING_CITY_LIVING2_E01_LABEL (was RECAP1 · 2026-11-11) */ /* WEEKLY_RECAP_RECAP1_E01_LABEL (was BOWLING1 · 2026-11-11) */ /* BOWLING1_E01_LABEL (was BANKCAR1 · 2026-11-11) */ /* CARDRAW1_E01_LABEL (was BANKAMT1 · 2026-11-11) */ /* BANKAMT1_E01_LABEL (was GARAGEBTN1 · 2026-11-11) */ /* GARAGEBTN1_E01_LABEL (was CARS1 · 2026-11-11) */ /* CARS1_V1_E01_LABEL (was INTROCUT · 2026-11-11) */ /* INTROCUT_V1_E01_LABEL (was START500 · 2026-11-11) */ /* START500_V1_E01_LABEL (was CH4 · 2026-11-10) */ /* LIFE_GOALS_CH4_V1_E01_LABEL (was EXPAND2 · 2026-11-10) */ /* EXPAND2_A_E01_LABEL (was EXPAND1 · 2026-11-10) */ /* EXPAND1_A_E01_LABEL (was GYM1 · 2026-11-10) */ /* GYM_GYM1_E01_LABEL (was CASINOART1 · 2026-11-09) */ /* CASINO_INTERIOR_CASINOART1_E01_LABEL (was TRIPLEX1 · 2026-11-09) */ /* TRIPLEX_TRIPLEX1_E01_LABEL (was NFUND1 · 2026-11-09) */ /* NEIGHBORHOOD_FUND_NFUND1_E00_LABEL (was MAE1 · 2026-11-08) */ /* MAES_PLACE_MAE1_E01_LABEL (was READ1 · 2026-11-08) */ /* LISTING_READABILITY_READ1_E01_LABEL (was PROP1 · 2026-11-08) */ /* PROPERTY_LISTINGS_PROP1_E01_LABEL (was INT1 · 2026-11-08) */ /* BANK_INTEREST_INT1_E01_LABEL (was VIS6 · 2026-11-08) */ /* MAIN_STREET_TRAFFIC_VIS6_E01_LABEL (was VIS5 · 2026-11-08) */ /* READABILITY_VIS5_E01_LABEL (was DELIVERY2 · 2026-11-08) */ /* COLLECTION_UX_DELIVERY2_E01_LABEL (was VIS4 · 2026-11-08) */ /* FULLER_CITY_VIS4_E01_LABEL (was VIS3 · 2026-11-08) */ /* CITY_POLISH_VIS3_E01_LABEL (was DELIVERY1G · 2026-11-08) */ /* BANNER_LABEL_DELIVERY1G_E01_LABEL (was DELIVERY1F · 2026-11-08) */ /* TDZ_FIX_DELIVERY1F_E01_LABEL (was DELIVERY1 · 2026-11-08) */ /* DELIVERY_ROUTES_DELIVERY1_E01_LABEL (was NAVFIX1 · 2026-11-08) */ /* CITY_LABEL_NAVFIX1_E02_CITY_LABELS: every 'BACK TO CITY' back label in this file is plain text now -- the cityscape emoji came out of the label because Android dropped the word CITY after the wide glyph on Zabby's tablet; words, buttons and handlers unchanged (see the NAVFIX1 patch docstring) */ /* LAMP_NAV_HOME2F_E01_LABEL (was HOME2 · 2026-11-08) */ /* ROOM_SCALE_HOME2_E01_LABEL (was HOME1 · 2026-11-08) */ /* HOME_INTERIOR_HOME1_E01_LABEL (was CITY5 · 2026-11-07) */ /* TABLET_FIXES_CITY5_E01_LABEL (was CITY4 · 2026-11-07) */ /* READABILITY_CITY4_E01_LABEL (was CITY3 · 2026-11-07) */ /* VISUAL_CONSISTENCY_CITY3_E01_LABEL (was CITY2 · 2026-11-07) */ /* CITY_EXPANSION_CITY2_E01_LABEL (was VIS2C · 2026-11-07) */ /* CITY_BAR_FIX_VIS2C_E01_LABEL (was VIS2B · 2026-11-07) */ /* REALISTIC_LOOK_VIS2B_E01_LABEL (was VIS2 · 2026-11-07) */ /* REALISTIC_LOOK_VIS2_E01_LABEL (was FSX1 · 2026-11-07) */ /* FOOD_STAND_EXPANSION_FSX1_E01_LABEL (was BIZX1 · 2026-11-07) */ /* BUSINESS_EXPANSION_BIZX1_E01_LABEL (was DX2 · 2026-11-07) */ /* DEALERSHIP_REPORT_CONTRAST_DX2_E01_LABEL (was CHX1 · 2026-11-07) */ /* CLEANING_HAULING_EXPANSION_CHX1_E01_LABEL (was EA1 · 2026-11-07) */ /* FRIENDS_EARLY_ACCESS_EA1_E01_LABEL (was CBJ1F, CITY_BUSINESS_JOBS_FIX_CBJ1F_E01_LABEL) */
+const BUILD_LABEL = 'BARBER1 · 2026-12-24'; /* BARBER1_E00_LABEL (was TALK1 · 2026-12-16): BARBER1 -- the barbershop haircut (E01-E15): sit in the chair, the barber walks over, pick a cut, $30. Label only here; the build's changes are the BARBER1 pieces. */ /* TALK1_E00_LABEL (was DEALERARRIVE1 · 2026-12-04): TALK1 -- tap a city person and hear a line (E01-E12 below); label-only here, the build's changes are the TALK1 pieces. */ /* LABELFIX1_E00_LABEL (was HOMELIFE1F2 · 2026-11-19): label-only update ordered by Zabby 2026-12-16 -- the code already contained DEALERARRIVE1 (2026-12-04) but the label was never advanced past HOMELIFE1F2; no logic changed */ /* HOMELIFE1F2_E00_LABEL (was HOMELIFE1F · 2026-11-19) */ /* HOMELIFE1F_E00_LABEL (was HOMELIFE1 · 2026-11-19) */ /* HOMELIFE1_E00_LABEL (was WALKFIX1 · 2026-11-19) */ /* WALKFIX1_E00_LABEL (was IDLEWORK1F · 2026-11-19) */ /* IDLEWORK1F_E00_LABEL (was IDLEWORK1 · 2026-11-19) */ /* IDLEWORK1_E00_LABEL (was HAULING1F · 2026-11-18) */ /* HAULING1F_E00_LABEL (was HAULING1 · 2026-11-18) */ /* HAULING1_E00_LABEL (was HOMEROOMS1 · 2026-11-18) */ /* HOMEROOMS1_E00_LABEL (was HOMEFURNISH1 · 2026-11-18) */ /* HOME_HOMEFURNISH1_E00_LABEL (was PEOPLE2 TEST · 2026-11-16) */ /* PEOPLE2_PEOPLE2MAE_E00_LABEL (was SIT3 · 2026-11-16) */ /* PEOPLE2F_PEOPLE2MAEF_E00_FIX: PEOPLE2MAEF (2026-11-17) -- the occlusion fix on PEOPLE2 TEST; the label is unchanged by design. The pass counter's strip widens so nothing of the server shows below the counter's top edge (E04), seat 5's cutout gains the front table's near chair (E03), and seat 2's cutout gains the back booth's divider panel (E02); the four occluder PNGs are regenerated to match (gen_mae_occluders.py). Everything else is PEOPLE2MAE, byte for byte. */ /* PEOPLE2B_PEOPLE2MAEBIG_E00_NOTE: PEOPLE2MAEBIG (2026-11-17) -- Zabby on the PEOPLE2 preview: 'They to small can u make them bigger', with his scope add ('Add those to the bigger build'): (1) Mae's natural people are sized against the room's own furniture -- the front round table's chairs are the yardstick -- putting the base at 0.205 of the scene height (E02); (2) the diners take the interiors' depth curve, peoplePerspScale by feet-y, smaller at the back of the room and growing toward the front (E03/E05); (3) the server walks her post along the pass counter, pausing at each end and turning with her travel direction, and the counter strip widens to cover her whole walk (E07-E13). The label is unchanged by design; everything outside Mae's is byte-identical, and the four occluder PNGs are regenerated to match (gen_mae_occluders.py). */ /* PEOPLE2S_PEOPLE2SIZE15_E00_NOTE: PEOPLE2SIZE15 (2026-11-17) -- Zabby on the PEOPLE2MAEBIG preview: 'Still not right'. Shown one comparison picture with person silhouettes at the BIG size, 1.5x, 2x and 3x standing in Mae's, he picked '1.5' in his own words: the Mae's natural people are multiplied by exactly 1.5 on the furniture-derived base (0.205 -> 0.3075 of the scene height, E01), and everything the size touches is re-derived at it -- the seated hip lines and furniture cutouts (gen_mae_occluders.py), the server's fixed-point size and her counter strip (E03/E05), and the door drop, which rounds up from here so his head still starts fully under the floor line (E02). The depth curve, her walk, the seats, routes and dwells are PEOPLE2MAEBIG's, unchanged; the label is unchanged by design; everything outside Mae's is byte-identical. */ /* PEOPLE2A_PEOPLE2ALL_E00_NOTE: PEOPLE2ALL (2026-11-17) -- Zabby approved the Mae's natural people in his own words ('That's the size -- use these people in the other businesses'): NaturalPersonFigure rolls out to the other nine interiors -- the shared SceneAmbientActor's customer in every room, the seated customers in the bank/coffee/barbershop (their seat geometry re-derived, E04), the grocery cashier (sunk behind her counter with its cutout strip, E06), and the walking figure in the bank, gym and grocery scenes -- each room sized from its own furniture by the Mae's method (furniture-true base x his 1.5, capped where the room's own gate binds: the seat cushions in the three seat rooms, the rollout ceiling in the stand-only rooms; REPORT.md carries the per-room derivations). Mae's and the city map are byte-identical; every route, dwell, handler, zone and price is unchanged; the label is unchanged by design. New cutouts beside the room art: bank-occ-stand.png, coffee-occ-table.png, grocery-occ-counter.png (gen_people2all_occluders.py). */ /* PEOPLE2AF_PEOPLE2ALLF_E00_NOTE: PEOPLE2ALLF (2026-11-17) -- the fix on PEOPLE2ALL: the six stand scenes' player figures (casino, dealership, coffee, barbershop, cleaning, hauling) take the natural construction at each room's ambFigH size (E01-E06 + the region swaps), the same treatment PEOPLE2ALL gave the bank/gym/grocery players; its brief had named only those three, so the stand scenes' players shipped detailed at 0.15 beside the big natural customers -- the parent's live demo check caught the mismatch in the coffee shop. Nothing else changes; the label is unchanged by design. */ /* PEOPLE2P_PEOPLE2PLACE_E00_NOTE: PEOPLE2PLACE (2026-11-17) -- Zabby on the rollout preview, in his own words: fix anyone standing on booth seats or overlapping furniture incorrectly in Mae's Place, feet on the floor when walking, seated customers sitting naturally with legs hidden behind tables, and check the other businesses the same way. The fix is walking occluders, not a size change: four new cutouts from Mae's own artwork (E01) repaint the furniture over a walking diner only while his feet are north of that furniture's base line (E02/E03) -- the middle booth's bench for seat 2, the back booth's divider post and the middle table's east end for his approach, the front booth structure's east strip for seat 1, the front round table's group for seats 3 and 4 and the south-west chair for seats 1, 2 and 5. The seated geometry and the server strip were re-audited at the current 0.3075 size and hold; the other nine rooms were audited the same way and stay byte-identical except for a named barbershop grooming-route residual that needs a graph extension, not a cutout. Nothing else changes; the label is unchanged by design. */ /* PEOPLE2Q_PEOPLE2PLACE2_E00_NOTE: PEOPLE2PLACE2 (2026-11-17) -- Zabby on the PEOPLE2PLACE rollout preview, in his own words: one more placement pass, on Mae's Place and the Coffee Shop only. (1) Mae's seat 3's approach lane moves east into the open floor beside the middle booth (E05/E06), so his walk no longer grazes the bench's front corner on the way to the back table. (2) A band cutout from Mae's own artwork (E01/E02) covers a walker's legs over the front table's two south chairs in the band between the shipped group gate's end and the chairs' base line, where PEOPLE2PLACE's clip could not reach. (3) The coffee customer's seat approach gains two via points (E07-E09) so he walks around the seat table's east chair and arrives at his seat from the aisle instead of clipping across that chair. Sizes, seats, dwells, counts, menu, sound and handlers are unchanged; every other room is byte-identical; the label is unchanged by design. */ /* PEOPLE2R_PEOPLE2PLACE3_E00_NOTE: PEOPLE2PLACE3 (2026-11-17) -- Zabby on the PEOPLE2PLACE2 preview, in his own words: one final polish, Mae's Place and the Coffee Shop only, keep the look and the size. (1) The three booth-bound diners (seats 0, 1, 2) stop walking their seat columns down the west side -- seat 1's column planted his feet on the middle booth's bench front, uncovered, and seat 0's did the same at the front booth -- and take the open aisle lane at x 0.40 like seat 3 (E04), turning beside their booth and stepping west into the seat; four new gated cutouts from Mae's own artwork (E01/E02) cover the crossings the lane and step-ins make (the front booth's bench, the back table's disc and west chair, the back booth's bench), and the walk-piece lists follow the routes (E03). (2) The coffee customer's approach (E05) runs past his seat's column to the chairs' west side, turns beside them, and steps into his seat from the side, so his whole figure clears the east chair's seat pan instead of striding over its edge. Sizes, seats, dwells, counts, menu, sound and handlers are unchanged; every other room is byte-identical; the label is unchanged by design. */ /* PEOPLE2S_PEOPLE2PLACE4_E00_NOTE: PEOPLE2PLACE4 (2026-11-17) -- Zabby on the PLACE3 preview, in his own words: one more pass, then a clearer preview; his test: 'You should be able to follow the customer's feet along the floor, see them turn beside the chair or booth, and see them settle into the seat.' Three fixes, Mae's Place and the Coffee Shop only. (1) The front-table diners (seats 3, 4, 6) stop crossing the front table's south chairs: they take the open east aisle at x 0.595, per Zabby's direction ('Mae's has a clear aisle on the right. I'd have customers use it, then turn beside their seats'), turn beside their seats and step in (E02); seat 6 takes the front-table walk pieces for the first time, so its step-in over its own chair reads covered instead of crossed (E03). Seat 5 keeps its shipped column -- its seat point stands inside its own chair's footprint, so no aisle reaches it without crossing another chair; its covered step-in is the cleanest route the room allows (the PLACE4 report carries the proof). (2) Every Mae's walking-occluder gate goes binary in effect (E01A-E01J): the fade window shrinks from 0.004-0.020 of the scene height to 0.002, ending exactly at each piece's base line, so a walker behind furniture is covered at full strength until the line and fully solid in front of it -- the back-booth ghost of the PLACE3 frames cannot form. The new gate is at or above the old at every feet position, so no covered point loses cover. (3) The coffee customer's first via moves west and south (E04), so his walk line rounds the small centre tables' west side with his whole stride clear of both tabletops instead of clipping the nearer table's corner. Sizes, seats, dwells, counts, menu, sound and handlers are unchanged; every other room is byte-identical; the label is unchanged by design. */ /* PEOPLE2T_PEOPLE2PLACE5_E00_NOTE: PEOPLE2PLACE5 (2026-11-17) -- Zabby on the PLACE4 preview, in his own words: 'the way they walk up to the seats still looks weird to me... I want to see them walk on the open floor, go around the furniture, turn beside their chair or booth, and sit with their legs tucked under the table.' Two defects, verified on the PLACE4 recording frames. (1) Mae's, frame maes/f0208.jpg: a diner's legs stride across the front table's south chairs while his upper body is hidden behind the front-table occluders -- cross-actor cover: a walk piece paints over every walker rendered before its owner, so a diner south of the table on the x 0.40 lane or seat 5's column is painted over by a front-table seat's piece while his legs stride on below it. The room takes ONE aisle: seats 0, 1, 3, 4, 5 and 6 walk the east aisle at x 0.605, east of every front-table mask, so no piece can cover their heads or torsos south of the table (E01); seat 5 leaves its column for the same aisle, its step-in covered by its own pieces the whole way; seat 2 takes x 0.38, west of the back-table seated cutout that split its figure on the old lane, and gains the middle-bench piece for the closer pass (E02); seat 3 gains the same piece for its step-in over the bench's south-east corner (E03). (2) Coffee, frame coffee/f0132.jpg: the customer's legs paint over his own chair's seat and back on the final side step. His approach is re-plotted (E07): further west around the centre tables, a turn south of the chairs in his seat's own column, and a straight settle north into the chair, with two gated walking cutouts (E04-E06, E09) repainting the table rim and the chair pans over his legs as he settles, so the legs arrive tucked under the table. Sizes, seats, dwells, counts, menu, sound and handlers are unchanged; every other room is byte-identical; the label is unchanged by design. One named impossibility stands at the door itself (the report carries the frame evidence): in the first/last ~0.4 s at the door point, a front-table piece can still cover an entering diner's head when another diner is mid-approach -- the same pixels serve both, the doorway is drawn on the door point, and no route or gate in this build separates them. */ /* PEOPLE2U_PEOPLE2PLACE6_E00_NOTE: PEOPLE2PLACE6 (2026-11-17) -- the final placement pass, ordered by Zabby in his own words on the PLACE5 preview: 'we've spent a lot of time on this, so I want this to be the final pass... I'm happy with the size of the people. Please keep that size and fix these two spots from the latest clip.' (1) Mae's, frames maes/f0266.jpg and f0280.jpg: the red-shirt diner (seat 0) steps into the front booth with his thighs crossing the middle booth's bench cushion UNCOVERED -- his feet are past that bench's base line, so the shipped legs test filed it as an in-front lean; on screen his legs end at the cushion's top edge and he reads as stepping onto the bench. His lane moves to seat 2's proven x 0.38 (E02), so he stops on open floor beside the booth and makes a short step-in, and the middle bench's own cutout on a second, later gate (E01/E03) covers the step-in the whole way. The same construction hid seat 1's step-in over the BACK booth's cushion, uncovered the same way; the back bench's cutout on a second gate covers his. Seat 2 was measured clean and is untouched. (2) Coffee, frames coffee/f0120-f0140.jpg: the customer's diagonal and settle crossed the foreground cane chair's backrest uncovered -- a through-the-chair read PLACE5 had only bounded as a brush. His middle via moves east to (0.298, 0.840) (E05), so the approach passes east of the chair with floor between figure and chair, and one new gated cutout of the chair's own east post (E04/E06) covers the settle's west stride, which passes behind the post in the seat's own column. Sizes, seats, dwells, counts, menu, sound and handlers are unchanged; the shared actor is byte-identical; every other room is byte-identical; the label is unchanged by design. The door-window cover at Mae's door point (PLACE5's named impossibility) is unchanged and does not grow; seat 2's lane brush past the back bench's end cap is PLACE5 geometry, unchanged, and named in the report. */ /* PEOPLE2W_PEOPLE2PLACE8_E00_NOTE: PEOPLE2PLACE8 (2026-11-17) -- Mae's Place only, ordered by Zabby (tap + his own words: 'Yes -- fix that fade at the booth') on the PLACE7 preview: at ~0:08-0:09 the blue-shirt diner fades as he steps into the middle booth -- his whole figure goes semi-transparent, booth and wall show through him, and the turn-and-sit never reads. Parent-verified on the recording frames (f0066 solid, f0074 ghost, f0082 solid) and measured: the standing and seated shirt boxes cross through each other over ~300 ms with neither opaque. Root cause: not a walk piece -- MaeDinerActor hands off between the standing walker and the seated figure with a 350 ms linear crossfade (MAE_DINE_FADE_MS), and the two poses only partly overlap, so every point covered by one pose alone shows the room through it at fractional opacity, at every sit and every rise, at every seat. PLACE4's binary gates were the pieces' feet gates, a different opacity; the raster suites model cover as binary at full opacity and treat the fade as a dead interval, so none of them ever modeled the blend. The fix is one constant (E01): the crossfade becomes a cut, solid standing figure to solid seated figure between two painted frames; maeDineIsSeatedAt reads the same constant, so the mirror stays in step. Coffee is byte-identical this pass; sizes, seats, dwells, lanes, pieces and the label are unchanged by design. */ /* PEOPLE2Y_PEOPLE2PLACE10_E00_NOTE: PEOPLE2PLACE10 (2026-11-17) -- the final seating pass over Mae's Place AND the Coffee Shop, ordered by Zabby in his own words on the PLACE9 preview (red off the left bench; blue visible and seated on the bench, not sliding under the table or fading; coffee around the front chair and seated without passing through it; sizes and rooms unchanged). The audit found two defects the shipped suite never modelled. (1) Coffee's sit was an INSTANT SWAP -- the shared ambient actor flips walking to seated in one render and the poses differ by the seated construction's own drop (~41 px at sceneH 637, ~59 at 900), the pop class PLACE9 cured at Mae's; coffee now takes the same solid treatment through an opt-in seatLowerMs on the shared actor (E01-E11 of PLACE10): raised by exactly the drop at the swap, a 350 ms sink onto the cushion, the shipped dwell, a mirrored rise -- a transform, never an opacity; scenes that pass nothing (bank, barbershop included) keep the shipped swap and behaviour. (2) Mae's diners painted in seat-INDEX order, not depth order, so the back booth's own cutout and walk pieces repainted over the blue-shirt customer's head and chest while he sat (the furniture stands behind him) and the middle booth's piece crossed the red-shirt customer's torso; the scene now builds its diners in seat-depth order (E12), back of the room first, and a diner is covered only by diners seated in front of him. Routes, gates, sizes, dwells, the seated constructions and the other eight rooms are unchanged by design. */ /* PEOPLE2Z_PEOPLE2PLACE11_E00_NOTE: PEOPLE2PLACE11 (2026-11-18) -- Mae's Place only, ordered by Zabby in his own words on the PLACE10 preview: fix blue's path around the middle table and red's feet at the booth (parent frame-checked on the PLACE10 recording: at f0062-f0068 blue walks west from the corridor toward his booth and his legs cross the middle round table's disc and base; at f0024 red's feet land right at the front booth's base/plinth during his step-in). Two approach routes change; nothing else. (1) BLUE (seat 1) rides the corridor further north and walks west on open floor at feet 0.60, through the gap north of the middle table's disc, to a stop beside his booth, then steps in and lowers as shipped (E03-E08) -- his shoe and stride stay off every table disc, chair and bench for the whole approach, and he stays fully visible (the PLACE10 depth order stands). (2) RED (seat 0) leaves the corridor at feet 0.74, walks west on the open floor south of the front table to a stop at (0.26, 0.74) beside the booth's south-east corner, and steps in diagonally from the floor (E03-E08); a third gate variant of the middle bench's art covers his hip's crossing at that bench's corner on the way in (E01/E02), so his feet are on open floor at the stop and inside the booth's footprint only within the final step, entering across its southern floor strip and moving north into his seat. The west latitude is the highest that keeps his head wholly clear of the front-table diner's seated figure in the seat-cycle worst case (0.40 of his head covered at feet 0.76; the shipped 0.016 at 0.74). Each via route splits the shipped legIn2 across its legs in proportion to span, the last leg taking the remainder, so every walk-in total, the mirror and every cycle period are the shipped ones to the millisecond. Sizes, seats, dwells, the sink, coffee and the other eight rooms are unchanged by design; the label is unchanged. */ /* PEOPLE2AA_PEOPLE2PLACE12_E00_NOTE: PEOPLE2PLACE12 (2026-11-18) -- Mae's Place only, ordered by Zabby in his own words on the PLACE11 preview: 'fix red's seated feet and make blue's sit clear' (parent frame-checked on the PLACE11 recording: in the seated end state red's shoe line lands on the front bench's edge/plinth, and blue's stop at (0.395, 0.60) stands inside the middle-table cluster with the neighbouring diner immediately beside him, so his turn and lowering are swallowed). Two fixes; nothing else. (1) RED (seat 0): his walk is PLACE11's and does not change; his SEATED figure is placed 0.068 of the scene height further south (E02-E06), so the lowering lands with his hip still on his cushion (hip line 0.709 at scene height 637, 0.710 at 900, inside the cushion band 0.644-0.715) but his shoe line at 0.788 -- on the open floor SOUTH of the bench front's drawn face (its south edge at 0.780), like a real seated person. The sink's rest value displays as the offset through an interpolation whose raised end is the shipped value, so the PLACE9 head-alignment at the handoff is exact and the descent is one continuous 350 ms glide; the plate and the seat cutouts stay pixel-locked, as shipped. (2) BLUE (seat 1): his stop moves east on the same open-floor latitude, from (0.395, 0.60) to (0.44, 0.60) (E01), into the clear gap between the middle-table diners: at the stop his drawn body box overlaps no other diner's body box in either pose at either scene size (the PLACE11 stop overlapped the middle-table diner's standing torso by 0.0027 of the scene); his step-in re-aims from the new stop over the same span total, so the leg split is 808 + 462 + 462 = 1732 and every walk-in total, the mirror and every cycle period are the shipped ones to the millisecond. This note supersedes the seat-1 stop point in the PLACE11 note above. Sizes, seats, dwells, gates, the sink's timings, coffee and the other eight rooms are unchanged by design; the label is unchanged. */ /* PEOPLE2AB_PEOPLE2PLACE13_E00_NOTE: PEOPLE2PLACE13 (2026-11-18) -- Mae's Place only, ordered by Zabby in his own words on the PLACE12 preview: 'one more pass: red further into the aisle, blue seated into the booth' (parent frame-checked on the PLACE12 recording: red's seated feet clear the bench front's face by only ~5 px at scene height 637, so at a glance they still merge with the bench's base; blue reads as standing in front of the middle booth through his whole seated dwell -- full height, straight legs fully visible, nothing of the booth covering him). Two seated-pose fixes; every walk, stop, step-in, dwell and cycle period is PLACE12's to the millisecond. (1) RED (seat 0): his seated offset rises from 0.068 to 0.072 (E04), the top of the window PLACE12's note derives -- the lowering now lands with his shoe line at 0.7922 at both reference sizes, 0.0122 of the scene height clear of the bench front's drawn south face (0.780), his hip line at 0.7138 / 0.7145, still on the cushion (band 0.644-0.715). The 0.020 clearance the eye asks for cannot be had with the hip on the cushion: the hip line is the shoe line minus one shin, so it would land at 0.7216 / 0.7223, south of the cushion's front edge (0.715) -- off the cushion, perched past its lip; this pass takes the window's top and its report says so plainly. (2) BLUE (seat 1): he gains the seated cutout his booth never had (E01/E02): a cutout of the middle bench's own front (mae-occ-seat-midbooth.png -- the bench art's lower rows, cropped from the shipped walk cutout of the same bench), clipped at 0.5765, below his seated hip line (0.5554 / 0.5561), so the bench front repaints over his shins once seated the way the back booth's cutout covers seat 2's -- measured coverage of the drawn shin box 0.7200 / 0.7297 against seat 2's 0.7147 / 0.7262, with zero coverage of his head or torso at any lowering tick. His pose does not move: the art requires no shift -- his hip already rests on the middle cushion (band 0.552-0.608) and his shoe line (0.63) already stands inside the booth, 0.022 north of its base line (0.652), never on the aisle floor; what was missing was the furniture in front of his legs, and the cutout is that furniture. His stop, step-in, lowering and served plate are PLACE12's exactly (the plate stays pixel-locked outside the sink wrapper and paints above the cutout, as shipped). Sizes, seats, dwells, gates, the sink's timings, coffee and the other eight rooms are unchanged by design; the label is unchanged. */ /* PEOPLE2X_PEOPLE2PLACE9_E00_NOTE: PEOPLE2PLACE9 (2026-11-17) -- Mae's Place only, ordered by Zabby (tap + his own words: 'Yes -- make the sit a real lowering, show both') on the PLACE8 preview: the ghost is gone but the sit now POPS -- the 1 ms handoff swaps the standing pose for the seated pose in a single frame, and the two poses differ in height by the seated construction's own drop ((thighLen + 1) x seatScale: 51 px at sceneH 637, 72 at 900), so his head teleports down the full drop at once. The fix is a lowering by MOTION, never by blending (MAE_DINE_FADE_MS stays 1 and the alpha test still paints zero fractional frames): the seated figure is snapped up by exactly the drop while still invisible, the shipped cut swaps at head-and-torso alignment (the poses share their whole above-hip construction, so the overlap there is exact), and a new MAE_DINE_LOWER_MS = 350 timing sinks him onto the cushion, solid at every painted frame, feet landing exactly on the seat point; the rise mirrors it. maeDineIsSeatedAt reads the lower constant in both formulas, so the mirror stays in step and the eat dwell is untouched. Sizes, seats, lanes, pieces, the seated construction, the server and coffee are unchanged by design. */ /* PEOPLE2V_PEOPLE2PLACE7_E00_NOTE: PEOPLE2PLACE7 (2026-11-17) -- Mae's Place only, ordered by Zabby in his own words on the PLACE6 preview: at 1-3 s the blue-shirt diner walks past the front round table and his head and shirt disappear while his legs keep moving -- 'looks like he walks under the table.' Parent-verified on the recording frames: a front-table owner's walking piece paints over him in the open aisle -- the pieces gate on their owner's feet, but their masks repaint the furniture over any earlier walker standing in them, and the shipped door diagonal and lanes ran through the front-table masks' band. The room takes ONE east corridor: the door point moves to x 0.66 (E02) and every approach lane to x 0.64 (E06), east of every front-table mask, so a walker's whole body stays visible in the open aisle and furniture covers him only where he is actually behind it; seat 2's step-in gains a cutout of the back table's north-east chair back (E01/E03/E04, mae-occ-walk-backchair.png from Mae's own art). PLACE5's named door impossibility is retired -- it rested on the door point standing inside the masks' band. Coffee is byte-identical this pass; sizes, seats, dwells, seated geometry and the label are unchanged by design. */ /* SIT_SIT3_E00_LABEL (was SIT2 · 2026-11-16) */ /* SIT_SIT2_E00_LABEL (was SIT1 · 2026-11-16) */ /* SIT_SIT1_E00_LABEL (was PEOPLEDOOR1F · 2026-11-16) */ /* PEOPLEDOOR_PEOPLEDOOR1F_E00_LABEL (was PEOPLEDOOR1 · 2026-11-16) */ /* PEOPLEDOOR_PEOPLEDOOR1_E00_LABEL (was MAESDOOR1 · 2026-11-16) */ /* MAESDOOR1_E01_LABEL (was PEOPLE1F · 2026-11-16) */ /* PEOPLE1F_E01_LABEL (was PEOPLE1 · 2026-11-16) */ /* PEOPLE_PEOPLE1_E01_LABEL (was INTERIORS1 · 2026-11-16) */ /* INTERIORS_INTERIORS1_E01_LABEL (was BANKART1F2 · 2026-11-16) */ /* BANK_ART_BANKART1F2_E01_LABEL (was BANKART1F · 2026-11-16) */ /* BANK_ART_BANKART1F_E01_LABEL (was BANKART1 · 2026-11-16) */ /* BANK_ART_BANKART1_E01_LABEL (was GYMART1 · 2026-11-16) */ /* GYM_ART_GYMART1_E01_LABEL (was GROCERYLIFE1 · 2026-11-16) */ /* GROCERY_LIFE_GROCERYLIFE1_E01_LABEL (was GROCERIES2ART · 2026-11-16) */ /* GROCERIES_GROCERIES2ART_E01_LABEL (was GROCERIES1V · 2026-11-16) */ /* GROCERIES_GROCERIES1V_E01_LABEL (was GROCERIES1F · 2026-11-15) */ /* GROCERIES_GROCERIES1F_E01_LABEL (was GROCERIES1 · 2026-11-15) */ /* GROCERIES_GROCERIES1_E01_LABEL (was PAYFEEL1 · 2026-11-15) */ /* PAY_FEEL_PAYFEEL1_E01_LABEL (was CITYNIGHT1C · 2026-11-15) */ /* CITY_NIGHT_CITYNIGHT1C_E01_LABEL (was CITYNIGHT1B · 2026-11-15) */ /* CITY_NIGHT_CITYNIGHT1B_E01_LABEL (was CITYNIGHT1 · 2026-11-15) */ /* CITY_NIGHT_CITYNIGHT1_E01_LABEL (was MAESPLACE_FIX2 · 2026-11-15) */ /* MAES_FIX_MAESPLACE_FIX2_E01_LABEL (was MAESPLACE_JUICE1 · 2026-11-15) */ /* MAES_JUICE_MAESPLACE_JUICE1_E01_LABEL (was CITYLIFE1 · 2026-11-15) */ /* CITY_LIFE_CITYLIFE1_E01_LABEL (was DOORFLOW1 · 2026-11-15) */ /* DOOR_FLOW_DOORFLOW1_E01_LABEL (was LOOPFIX1 · 2026-11-13) */ /* LOOP_FIX_LOOPFIX1_E01_LABEL (was BANKARRIVE1 · 2026-11-13) */ /* BANK_CAR_BANKARRIVE1_E01_LABEL (was CASINOCAR1 · 2026-11-13) */ /* CASINO_CAR_CASINOCAR1_E01_LABEL (was MAECAR1 · 2026-11-13) */ /* MAE_CAR_MAECAR1_E01_LABEL (was DOORVISIT3 · 2026-11-13) */ /* CITY_DOORS_DOORVISIT3_E01_LABEL (was DOORVISIT2F · 2026-11-13) */ /* CITY_DOORS_DOORVISIT2F_E01_LABEL (was DOORVISIT2 · 2026-11-13) */ /* MAES_LIVE_MAELIVE5_E01_LABEL (was MAELIVE4 · 2026-11-13) */ /* MAES_LIVE_MAELIVE4_E01_LABEL (was MAELIVE3 · 2026-11-13) */ /* MAES_LIVE_MAELIVE3_E01_LABEL (was MAELIVE2 · 2026-11-13) */ /* MAES_LIVE_MAELIVE2_E01_LABEL (was MAELIVE1 · 2026-11-13) */ /* MAES_LIVE_MAELIVE1_E01_LABEL (was LIVING2B · 2026-11-12) */ /* LIVING_CITY_LIVING2B_E01_LABEL (was LIVING2 · 2026-11-12) */ /* LIVING_CITY_LIVING2_E01_LABEL (was RECAP1 · 2026-11-11) */ /* WEEKLY_RECAP_RECAP1_E01_LABEL (was BOWLING1 · 2026-11-11) */ /* BOWLING1_E01_LABEL (was BANKCAR1 · 2026-11-11) */ /* CARDRAW1_E01_LABEL (was BANKAMT1 · 2026-11-11) */ /* BANKAMT1_E01_LABEL (was GARAGEBTN1 · 2026-11-11) */ /* GARAGEBTN1_E01_LABEL (was CARS1 · 2026-11-11) */ /* CARS1_V1_E01_LABEL (was INTROCUT · 2026-11-11) */ /* INTROCUT_V1_E01_LABEL (was START500 · 2026-11-11) */ /* START500_V1_E01_LABEL (was CH4 · 2026-11-10) */ /* LIFE_GOALS_CH4_V1_E01_LABEL (was EXPAND2 · 2026-11-10) */ /* EXPAND2_A_E01_LABEL (was EXPAND1 · 2026-11-10) */ /* EXPAND1_A_E01_LABEL (was GYM1 · 2026-11-10) */ /* GYM_GYM1_E01_LABEL (was CASINOART1 · 2026-11-09) */ /* CASINO_INTERIOR_CASINOART1_E01_LABEL (was TRIPLEX1 · 2026-11-09) */ /* TRIPLEX_TRIPLEX1_E01_LABEL (was NFUND1 · 2026-11-09) */ /* NEIGHBORHOOD_FUND_NFUND1_E00_LABEL (was MAE1 · 2026-11-08) */ /* MAES_PLACE_MAE1_E01_LABEL (was READ1 · 2026-11-08) */ /* LISTING_READABILITY_READ1_E01_LABEL (was PROP1 · 2026-11-08) */ /* PROPERTY_LISTINGS_PROP1_E01_LABEL (was INT1 · 2026-11-08) */ /* BANK_INTEREST_INT1_E01_LABEL (was VIS6 · 2026-11-08) */ /* MAIN_STREET_TRAFFIC_VIS6_E01_LABEL (was VIS5 · 2026-11-08) */ /* READABILITY_VIS5_E01_LABEL (was DELIVERY2 · 2026-11-08) */ /* COLLECTION_UX_DELIVERY2_E01_LABEL (was VIS4 · 2026-11-08) */ /* FULLER_CITY_VIS4_E01_LABEL (was VIS3 · 2026-11-08) */ /* CITY_POLISH_VIS3_E01_LABEL (was DELIVERY1G · 2026-11-08) */ /* BANNER_LABEL_DELIVERY1G_E01_LABEL (was DELIVERY1F · 2026-11-08) */ /* TDZ_FIX_DELIVERY1F_E01_LABEL (was DELIVERY1 · 2026-11-08) */ /* DELIVERY_ROUTES_DELIVERY1_E01_LABEL (was NAVFIX1 · 2026-11-08) */ /* CITY_LABEL_NAVFIX1_E02_CITY_LABELS: every 'BACK TO CITY' back label in this file is plain text now -- the cityscape emoji came out of the label because Android dropped the word CITY after the wide glyph on Zabby's tablet; words, buttons and handlers unchanged (see the NAVFIX1 patch docstring) */ /* LAMP_NAV_HOME2F_E01_LABEL (was HOME2 · 2026-11-08) */ /* ROOM_SCALE_HOME2_E01_LABEL (was HOME1 · 2026-11-08) */ /* HOME_INTERIOR_HOME1_E01_LABEL (was CITY5 · 2026-11-07) */ /* TABLET_FIXES_CITY5_E01_LABEL (was CITY4 · 2026-11-07) */ /* READABILITY_CITY4_E01_LABEL (was CITY3 · 2026-11-07) */ /* VISUAL_CONSISTENCY_CITY3_E01_LABEL (was CITY2 · 2026-11-07) */ /* CITY_EXPANSION_CITY2_E01_LABEL (was VIS2C · 2026-11-07) */ /* CITY_BAR_FIX_VIS2C_E01_LABEL (was VIS2B · 2026-11-07) */ /* REALISTIC_LOOK_VIS2B_E01_LABEL (was VIS2 · 2026-11-07) */ /* REALISTIC_LOOK_VIS2_E01_LABEL (was FSX1 · 2026-11-07) */ /* FOOD_STAND_EXPANSION_FSX1_E01_LABEL (was BIZX1 · 2026-11-07) */ /* BUSINESS_EXPANSION_BIZX1_E01_LABEL (was DX2 · 2026-11-07) */ /* DEALERSHIP_REPORT_CONTRAST_DX2_E01_LABEL (was CHX1 · 2026-11-07) */ /* CLEANING_HAULING_EXPANSION_CHX1_E01_LABEL (was EA1 · 2026-11-07) */ /* FRIENDS_EARLY_ACCESS_EA1_E01_LABEL (was CBJ1F, CITY_BUSINESS_JOBS_FIX_CBJ1F_E01_LABEL) */
 
 /* FRIENDS_EARLY_ACCESS_EA1_E02_REPORT_TEXT: the exact text of
  * a problem report, composed from the player's typed words.
@@ -12355,6 +12908,7 @@ export default function App() {
            * other field are untouched. */
           saved.ownedOutfits = normalizeOwnedOutfits(saved.ownedOutfits);
           saved.wornOutfit = normalizeWornOutfit(saved.wornOutfit, saved.ownedOutfits);
+          saved.hairStyle = normalizeHairStyle(saved.hairStyle); /* BARBER1_E03_LOAD: the haircut style is new: older saves start at 'classic', the shipped look, and a stored id survives only if it names a BARBER1_STYLES entry (E01). Cash and every other field are untouched. */
           /* HOME_DECOR_V1_E03_LOAD: decorations are new: older
            * saves start with none owned or placed, and placed is
            * filtered to owned ids. Coins and every other field
@@ -16018,6 +16572,42 @@ function Game({ initialSave, persistSave }) {
    * (persisted with the save); the shop message is transient. */
   const [ownedOutfits, setOwnedOutfits] = useState(() => normalizeOwnedOutfits(initialSave.ownedOutfits));
   const [wornOutfit, setWornOutfit] = useState(() => normalizeWornOutfit(initialSave.wornOutfit, normalizeOwnedOutfits(initialSave.ownedOutfits)));
+  /* BARBER1_E04_STATE: the player's current haircut style
+   * (persisted with the save, E02/E03), declared beside the
+   * outfit state it mirrors and far above the haircut
+   * handler (E05), the persist effect (E06/E07),
+   * restartGame (E08) and the barbershop render (E09) that
+   * use it. The loader already normalized the stored id
+   * (E03); the normalizer here is the shipped
+   * double-normalization shape (the outfit state directly
+   * above). */
+  const [hairStyle, setHairStyle] = useState(() => normalizeHairStyle(initialSave.hairStyle));
+  /* BARBER1_E05_HANDLER: one tap, one charge -- the
+   * checkoutGroceries shape (GROCERIES1 E05C). The plan
+   * (E01B) is pure; on success the handler writes the
+   * plan's absolute cash, sets the style and logs ONE
+   * Money History purchase at the approved $30, and the
+   * scene (which called it) reads the plan back to run
+   * its clipper moment or show the refusal message. The
+   * pending ref, set synchronously before any state
+   * write and re-armed by the effect below once cash and
+   * style commit, makes a double-tap in the same commit
+   * unable to charge twice (the groceryCheckoutPending
+   * discipline). No recordEarning, no cap interaction:
+   * this is spending, not collecting. */
+  const haircutPending = useRef(false);
+  React.useEffect(() => { haircutPending.current = false; }, [cash, hairStyle]);
+  const buyHaircut = (styleId) => {
+    if (haircutPending.current) return { ok: false, message: '', style: barber1StyleById(styleId), cashAfter: cash };
+    const plan = barber1CutPlan(cash, styleId);
+    if (!plan.ok) return plan;
+    haircutPending.current = true;
+    SkyAudio.skyTap();
+    setCash(plan.cashAfter);
+    setHairStyle(plan.style.id);
+    setMoneyHistory((h) => addHistoryEntry(h, { day: day, kind: 'purchase', label: 'Haircut \u2014 ' + plan.style.name, amount: BARBER1_CUT_PRICE, balance: 'cash' }));
+    return plan;
+  };
   const [outfitMessage, setOutfitMessage] = useState('');
   /* HOME_DECOR_V1_E06_STATE: owned and placed decorations
    * (persisted with the save); the decor message is transient. */
@@ -16754,8 +17344,8 @@ function Game({ initialSave, persistSave }) {
     /* CHAPTER3_BIZ_V1: persist business fields. */
     /* CHAPTER3_INV_V1: persist investment fields. */
     /* HARLEY_V1_PERSIST: persist owned bikes. */
-    persistSave({ step, cash, savings, credit, xp, coins, place, employment, training, pendingWages, day, paycheck, lastPayday, lastShiftDay, housing, goalsDone, jobId, pendingEvent, inventory, groceryBag /* GROCERIES_GROCERIES1_E06_PERSIST_OBJ */, ownedBusinesses, businessUpgrades /* BUSINESS_UPGRADES_V1_E09_PERSIST_OBJ */, businessUpgrades2 /* CLEANING_HAULING_EXPANSION_CHX1_E10_PERSIST_OBJ */, hours, bizWork, bizLifetimeEarnings /* BUSINESS_MANAGEMENT_BM1_E06_PERSIST_OBJ */, bizJobHistory /* CITY_BUSINESS_JOBS_CBJ1_E16_PERSIST_OBJ */, bizWaiting, bizJobsDone /* CLEANING_HAULING_EXPANSION_CHX1_E10B_PERSIST_OBJ */, maeLastRound /* MAES_PLACE_MAE1_E17_PERSIST_OBJ */, maeSound: { m: maeSoundMuted ? 1 : 0, v: maeSoundVol } /* MAES_JUICE_MAESPLACE_JUICE1_E26_PERSIST_OBJ: the one additive key this build adds to the save -- the sound settings record (E22); nothing else in the object changes. */, manageBizId /* FOOD_STAND_EXPANSION_FSX1_E15_PERSIST_MANAGE_OBJ */, selectedWorkVehicle /* BUSINESS_EXPANSION_BIZX1_E06_PERSIST_OBJ */, businessUnlocked, savingsPeak, bondOwned, fundOwned, fundValue, fundCycle, propertiesOwned, propertyListings, propertyRebuyUntil /* PROPERTY_LISTINGS_PROP1_E06_PERSIST_OBJ */, lastInvestPayday, lastInterestDay /* BANK_INTEREST_INT1_E06_PERSIST_OBJ */, neighborhoodFund /* NEIGHBORHOOD_FUND_NFUND1_E10_PERSIST_OBJ */, investmentsUnlocked, ownedBikes /* TRANSIT_V1_PERSIST_OBJ */ , ownedCars, selectedCar /* CARS1_V1_E06_PERSIST_OBJ */, earnedToday, earnedTodayDay /* DAILY_LIMIT_V1_PERSIST_OBJ */, coffeeEmployment, coffeeTraining /* EXPAND1_A_E09_PERSIST_OBJ */, transitEmployment, transitTraining, transitBus, transitStop, transitAboard, transitBoarded, transitShiftActive, goalCoinsPaid, shiftsThisWeek, shiftsWeekKey, lastShiftBonusWeek /* COINS_V1_E07_PERSIST_OBJ */, ownedOutfits, wornOutfit /* COIN_SHOP_V1_E04_PERSIST_OBJ */, ownedDecorations, placedDecorations /* HOME_DECOR_V1_E04_PERSIST_OBJ */, displayBike /* MY_GARAGE_V1_E04_PERSIST_OBJ */, ownedBikeColors, appliedBikeColor /* BIKE_COLORS_V1_E04_PERSIST_OBJ */, lastFridayReport /* MY_MONEY_V1_E05_PERSIST_OBJ */, moneyHistory /* MONEY_HISTORY_V1_E05_PERSIST_OBJ */, savingsGoal /* SAVINGS_GOALS_V1_E05_PERSIST_OBJ */, playerPos: cityPos, ridingBike /* EXPLORE_CITY_V1_E05_PERSIST_OBJ */, activeMission, deliveryDay, deliveryCount /* CITY_JOBS_V1_E07_PERSIST_OBJ */, gymDay, gymCount /* GYM_GYM1_E11_PERSIST_OBJ */, bowlingBest /* BOWLING1_E09_PERSIST_OBJ */, parkDay, parkCount, restockDay, restockCount /* EXPAND1_C_E18_PERSIST_OBJ */, deliveryPayWaiting, deliverySummary /* DELIVERY_ROUTES_DELIVERY1_E17_PERSIST_OBJ */, deliveryLastCollect /* COLLECTION_UX_DELIVERY2_E10_PERSIST_OBJ: the collect stamp (E03) rides the same persist object -- additive only, one new key; a save written by this build loads on older builds with the key simply ignored. */, homeLayout /* MY_HOME_INTERIOR_V1_E04_PERSIST_OBJ */, ownedFurniture /* FURNITURE_STORE_V1_E09A_PERSIST_OBJ */, homeFurnishV1 /* HOMEFURNISH1_E09_PERSIST_OBJ */, homeRoomsV1 /* HOMEROOMS1_ROOMS_E09_PERSIST_OBJ */, showArrows /* SKY_CITY_TRAVEL_V1_E05_PERSIST_OBJ */, dealershipOwned, dealershipProfit, dealershipSales, dealershipLastSale, dealershipHistory /* BUSINESS_HEADQUARTERS_HQ1_E06_PERSIST_OBJ */, dealershipLevel, dealershipLifetimeProfit, dealershipNotice /* DEALERSHIP_EXPANSION_DX1_E09_PERSIST_OBJ */, lastDealershipSaleDay /* DEALERSHIP_OWNERSHIP_DEAL1_E08_PERSIST_OBJ */ });
-  }, [step, cash, savings, credit, xp, coins, place, employment, training, pendingWages, day, paycheck, lastPayday, lastShiftDay, housing, goalsDone, jobId, pendingEvent, inventory, groceryBag /* GROCERIES_GROCERIES1_E07_PERSIST_DEPS */, ownedBusinesses, businessUpgrades /* BUSINESS_UPGRADES_V1_E10_PERSIST_DEPS */, businessUpgrades2 /* CLEANING_HAULING_EXPANSION_CHX1_E11_PERSIST_DEPS */, hours, bizWork, bizLifetimeEarnings /* BUSINESS_MANAGEMENT_BM1_E07_PERSIST_DEPS */, bizJobHistory /* CITY_BUSINESS_JOBS_CBJ1_E17_PERSIST_DEPS */, bizWaiting, bizJobsDone /* CLEANING_HAULING_EXPANSION_CHX1_E11B_PERSIST_DEPS */, maeLastRound /* MAES_PLACE_MAE1_E18_PERSIST_DEPS */, maeSoundMuted, maeSoundVol /* MAES_JUICE_MAESPLACE_JUICE1_E26_PERSIST_DEPS */, manageBizId /* FOOD_STAND_EXPANSION_FSX1_E16_PERSIST_MANAGE_DEPS */, selectedWorkVehicle /* BUSINESS_EXPANSION_BIZX1_E07_PERSIST_DEPS */, businessUnlocked, savingsPeak, bondOwned, fundOwned, fundValue, fundCycle, propertiesOwned, propertyListings, propertyRebuyUntil /* PROPERTY_LISTINGS_PROP1_E07_PERSIST_DEPS */, lastInvestPayday, lastInterestDay /* BANK_INTEREST_INT1_E07_PERSIST_DEPS */, neighborhoodFund /* NEIGHBORHOOD_FUND_NFUND1_E11_PERSIST_DEPS */, investmentsUnlocked, ownedBikes, ownedCars, selectedCar /* CARS1_V1_E06_PERSIST_DEPS */, coffeeEmployment, coffeeTraining /* EXPAND1_A_E10_PERSIST_DEPS */, transitEmployment, transitTraining, transitBus, transitStop, transitAboard, transitBoarded, transitShiftActive, earnedToday, earnedTodayDay, goalCoinsPaid, shiftsThisWeek, shiftsWeekKey, lastShiftBonusWeek, ownedOutfits, wornOutfit /* COIN_SHOP_V1_E05_PERSIST_DEPS */, ownedDecorations, placedDecorations /* HOME_DECOR_V1_E05_PERSIST_DEPS */, displayBike /* MY_GARAGE_V1_E05_PERSIST_DEPS */, ownedBikeColors, appliedBikeColor /* BIKE_COLORS_V1_E05_PERSIST_DEPS */, lastFridayReport /* MY_MONEY_V1_E06_PERSIST_DEPS */, moneyHistory /* MONEY_HISTORY_V1_E06_PERSIST_DEPS */, savingsGoal /* SAVINGS_GOALS_V1_E06_PERSIST_DEPS */, cityPos, ridingBike /* EXPLORE_CITY_V1_E06_PERSIST_DEPS */, activeMission, deliveryDay, deliveryCount /* CITY_JOBS_V1_E08_PERSIST_DEPS */, gymDay, gymCount /* GYM_GYM1_E12_PERSIST_DEPS */, bowlingBest /* BOWLING1_E10_PERSIST_DEPS */, parkDay, parkCount, restockDay, restockCount /* EXPAND1_C_E19_PERSIST_DEPS */, deliveryPayWaiting, deliverySummary /* DELIVERY_ROUTES_DELIVERY1_E18_PERSIST_DEPS */, deliveryLastCollect /* COLLECTION_UX_DELIVERY2_E11_PERSIST_DEPS */, homeLayout /* MY_HOME_INTERIOR_V1_E05_PERSIST_DEPS */, ownedFurniture /* FURNITURE_STORE_V1_E09B_PERSIST_DEPS */, homeFurnishV1 /* HOMEFURNISH1_E09_PERSIST_DEPS */, homeRoomsV1 /* HOMEROOMS1_ROOMS_E09_PERSIST_DEPS */, showArrows /* SKY_CITY_TRAVEL_V1_E06_PERSIST_DEPS */, dealershipOwned, dealershipProfit, dealershipSales, dealershipLastSale, dealershipHistory /* BUSINESS_HEADQUARTERS_HQ1_E07_PERSIST_DEPS */, dealershipLevel, dealershipLifetimeProfit, dealershipNotice /* DEALERSHIP_EXPANSION_DX1_E10_PERSIST_DEPS */, lastDealershipSaleDay /* DEALERSHIP_OWNERSHIP_DEAL1_E09_PERSIST_DEPS */, /* COINS_V1_E08_PERSIST_DEPS */ /* DAILY_LIMIT_V1_PERSIST_DEPS */ /* TRANSIT_V1_PERSIST_DEPS */ persistSave]);
+    persistSave({ step, cash, savings, credit, xp, coins, place, employment, training, pendingWages, day, paycheck, lastPayday, lastShiftDay, housing, goalsDone, jobId, pendingEvent, inventory, groceryBag /* GROCERIES_GROCERIES1_E06_PERSIST_OBJ */, ownedBusinesses, businessUpgrades /* BUSINESS_UPGRADES_V1_E09_PERSIST_OBJ */, businessUpgrades2 /* CLEANING_HAULING_EXPANSION_CHX1_E10_PERSIST_OBJ */, hours, bizWork, bizLifetimeEarnings /* BUSINESS_MANAGEMENT_BM1_E06_PERSIST_OBJ */, bizJobHistory /* CITY_BUSINESS_JOBS_CBJ1_E16_PERSIST_OBJ */, bizWaiting, bizJobsDone /* CLEANING_HAULING_EXPANSION_CHX1_E10B_PERSIST_OBJ */, maeLastRound /* MAES_PLACE_MAE1_E17_PERSIST_OBJ */, maeSound: { m: maeSoundMuted ? 1 : 0, v: maeSoundVol } /* MAES_JUICE_MAESPLACE_JUICE1_E26_PERSIST_OBJ: the one additive key this build adds to the save -- the sound settings record (E22); nothing else in the object changes. */, manageBizId /* FOOD_STAND_EXPANSION_FSX1_E15_PERSIST_MANAGE_OBJ */, selectedWorkVehicle /* BUSINESS_EXPANSION_BIZX1_E06_PERSIST_OBJ */, businessUnlocked, savingsPeak, bondOwned, fundOwned, fundValue, fundCycle, propertiesOwned, propertyListings, propertyRebuyUntil /* PROPERTY_LISTINGS_PROP1_E06_PERSIST_OBJ */, lastInvestPayday, lastInterestDay /* BANK_INTEREST_INT1_E06_PERSIST_OBJ */, neighborhoodFund /* NEIGHBORHOOD_FUND_NFUND1_E10_PERSIST_OBJ */, investmentsUnlocked, ownedBikes /* TRANSIT_V1_PERSIST_OBJ */ , ownedCars, selectedCar /* CARS1_V1_E06_PERSIST_OBJ */, earnedToday, earnedTodayDay /* DAILY_LIMIT_V1_PERSIST_OBJ */, coffeeEmployment, coffeeTraining /* EXPAND1_A_E09_PERSIST_OBJ */, transitEmployment, transitTraining, transitBus, transitStop, transitAboard, transitBoarded, transitShiftActive, goalCoinsPaid, shiftsThisWeek, shiftsWeekKey, lastShiftBonusWeek /* COINS_V1_E07_PERSIST_OBJ */, ownedOutfits, wornOutfit /* COIN_SHOP_V1_E04_PERSIST_OBJ */, hairStyle /* BARBER1_E06_PERSIST_OBJ */, ownedDecorations, placedDecorations /* HOME_DECOR_V1_E04_PERSIST_OBJ */, displayBike /* MY_GARAGE_V1_E04_PERSIST_OBJ */, ownedBikeColors, appliedBikeColor /* BIKE_COLORS_V1_E04_PERSIST_OBJ */, lastFridayReport /* MY_MONEY_V1_E05_PERSIST_OBJ */, moneyHistory /* MONEY_HISTORY_V1_E05_PERSIST_OBJ */, savingsGoal /* SAVINGS_GOALS_V1_E05_PERSIST_OBJ */, playerPos: cityPos, ridingBike /* EXPLORE_CITY_V1_E05_PERSIST_OBJ */, activeMission, deliveryDay, deliveryCount /* CITY_JOBS_V1_E07_PERSIST_OBJ */, gymDay, gymCount /* GYM_GYM1_E11_PERSIST_OBJ */, bowlingBest /* BOWLING1_E09_PERSIST_OBJ */, parkDay, parkCount, restockDay, restockCount /* EXPAND1_C_E18_PERSIST_OBJ */, deliveryPayWaiting, deliverySummary /* DELIVERY_ROUTES_DELIVERY1_E17_PERSIST_OBJ */, deliveryLastCollect /* COLLECTION_UX_DELIVERY2_E10_PERSIST_OBJ: the collect stamp (E03) rides the same persist object -- additive only, one new key; a save written by this build loads on older builds with the key simply ignored. */, homeLayout /* MY_HOME_INTERIOR_V1_E04_PERSIST_OBJ */, ownedFurniture /* FURNITURE_STORE_V1_E09A_PERSIST_OBJ */, homeFurnishV1 /* HOMEFURNISH1_E09_PERSIST_OBJ */, homeRoomsV1 /* HOMEROOMS1_ROOMS_E09_PERSIST_OBJ */, showArrows /* SKY_CITY_TRAVEL_V1_E05_PERSIST_OBJ */, dealershipOwned, dealershipProfit, dealershipSales, dealershipLastSale, dealershipHistory /* BUSINESS_HEADQUARTERS_HQ1_E06_PERSIST_OBJ */, dealershipLevel, dealershipLifetimeProfit, dealershipNotice /* DEALERSHIP_EXPANSION_DX1_E09_PERSIST_OBJ */, lastDealershipSaleDay /* DEALERSHIP_OWNERSHIP_DEAL1_E08_PERSIST_OBJ */ });
+  }, [step, cash, savings, credit, xp, coins, place, employment, training, pendingWages, day, paycheck, lastPayday, lastShiftDay, housing, goalsDone, jobId, pendingEvent, inventory, groceryBag /* GROCERIES_GROCERIES1_E07_PERSIST_DEPS */, ownedBusinesses, businessUpgrades /* BUSINESS_UPGRADES_V1_E10_PERSIST_DEPS */, businessUpgrades2 /* CLEANING_HAULING_EXPANSION_CHX1_E11_PERSIST_DEPS */, hours, bizWork, bizLifetimeEarnings /* BUSINESS_MANAGEMENT_BM1_E07_PERSIST_DEPS */, bizJobHistory /* CITY_BUSINESS_JOBS_CBJ1_E17_PERSIST_DEPS */, bizWaiting, bizJobsDone /* CLEANING_HAULING_EXPANSION_CHX1_E11B_PERSIST_DEPS */, maeLastRound /* MAES_PLACE_MAE1_E18_PERSIST_DEPS */, maeSoundMuted, maeSoundVol /* MAES_JUICE_MAESPLACE_JUICE1_E26_PERSIST_DEPS */, manageBizId /* FOOD_STAND_EXPANSION_FSX1_E16_PERSIST_MANAGE_DEPS */, selectedWorkVehicle /* BUSINESS_EXPANSION_BIZX1_E07_PERSIST_DEPS */, businessUnlocked, savingsPeak, bondOwned, fundOwned, fundValue, fundCycle, propertiesOwned, propertyListings, propertyRebuyUntil /* PROPERTY_LISTINGS_PROP1_E07_PERSIST_DEPS */, lastInvestPayday, lastInterestDay /* BANK_INTEREST_INT1_E07_PERSIST_DEPS */, neighborhoodFund /* NEIGHBORHOOD_FUND_NFUND1_E11_PERSIST_DEPS */, investmentsUnlocked, ownedBikes, ownedCars, selectedCar /* CARS1_V1_E06_PERSIST_DEPS */, coffeeEmployment, coffeeTraining /* EXPAND1_A_E10_PERSIST_DEPS */, transitEmployment, transitTraining, transitBus, transitStop, transitAboard, transitBoarded, transitShiftActive, earnedToday, earnedTodayDay, goalCoinsPaid, shiftsThisWeek, shiftsWeekKey, lastShiftBonusWeek, ownedOutfits, wornOutfit /* COIN_SHOP_V1_E05_PERSIST_DEPS */, hairStyle /* BARBER1_E07_PERSIST_DEPS */, ownedDecorations, placedDecorations /* HOME_DECOR_V1_E05_PERSIST_DEPS */, displayBike /* MY_GARAGE_V1_E05_PERSIST_DEPS */, ownedBikeColors, appliedBikeColor /* BIKE_COLORS_V1_E05_PERSIST_DEPS */, lastFridayReport /* MY_MONEY_V1_E06_PERSIST_DEPS */, moneyHistory /* MONEY_HISTORY_V1_E06_PERSIST_DEPS */, savingsGoal /* SAVINGS_GOALS_V1_E06_PERSIST_DEPS */, cityPos, ridingBike /* EXPLORE_CITY_V1_E06_PERSIST_DEPS */, activeMission, deliveryDay, deliveryCount /* CITY_JOBS_V1_E08_PERSIST_DEPS */, gymDay, gymCount /* GYM_GYM1_E12_PERSIST_DEPS */, bowlingBest /* BOWLING1_E10_PERSIST_DEPS */, parkDay, parkCount, restockDay, restockCount /* EXPAND1_C_E19_PERSIST_DEPS */, deliveryPayWaiting, deliverySummary /* DELIVERY_ROUTES_DELIVERY1_E18_PERSIST_DEPS */, deliveryLastCollect /* COLLECTION_UX_DELIVERY2_E11_PERSIST_DEPS */, homeLayout /* MY_HOME_INTERIOR_V1_E05_PERSIST_DEPS */, ownedFurniture /* FURNITURE_STORE_V1_E09B_PERSIST_DEPS */, homeFurnishV1 /* HOMEFURNISH1_E09_PERSIST_DEPS */, homeRoomsV1 /* HOMEROOMS1_ROOMS_E09_PERSIST_DEPS */, showArrows /* SKY_CITY_TRAVEL_V1_E06_PERSIST_DEPS */, dealershipOwned, dealershipProfit, dealershipSales, dealershipLastSale, dealershipHistory /* BUSINESS_HEADQUARTERS_HQ1_E07_PERSIST_DEPS */, dealershipLevel, dealershipLifetimeProfit, dealershipNotice /* DEALERSHIP_EXPANSION_DX1_E10_PERSIST_DEPS */, lastDealershipSaleDay /* DEALERSHIP_OWNERSHIP_DEAL1_E09_PERSIST_DEPS */, /* COINS_V1_E08_PERSIST_DEPS */ /* DAILY_LIMIT_V1_PERSIST_DEPS */ /* TRANSIT_V1_PERSIST_DEPS */ persistSave]);
 
   /* GOALS_GATE_V1_LATCH: latch newly met life goals. Counts from day
    * one; existing progress (e.g. credit) counts too. Completion
@@ -18833,6 +19423,7 @@ function Game({ initialSave, persistSave }) {
     setManageBizId(null); /* FOOD_STAND_EXPANSION_FSX1_E18_RESTART_MANAGE: a fresh game is on no management screen (the state is declared far above, with the other save fields). */
     setOwnedOutfits(['default']); /* COIN_SHOP_V1_E08_RESTART: a fresh game owns only the starting outfit... */
     setWornOutfit('default'); /* COIN_SHOP_V1_E08_WORN_RESET: ...and wears it. */
+    setHairStyle('classic'); /* BARBER1_E08_RESTART: a fresh game starts with the classic cut (E02). */
     setOwnedDecorations([]); /* HOME_DECOR_V1_E08_RESTART: a fresh game owns no decorations... */
     setPlacedDecorations([]); /* HOME_DECOR_V1_E08_PLACED_RESET: ...and has none placed. */
     setHomeLayout(null); /* MY_HOME_INTERIOR_V1_E08_RESTART: a fresh game stores no room layout; the defaults re-derive when the player is housed again. */
@@ -21910,7 +22501,8 @@ if (place === 'BANK') {
                 {/* INTERIORS_INTERIORS1_E09_BIZ_RENDER: each owned business shows its own walkable artwork scene at the top of its interior -- cleaning, hauling and barbershop here. Mae's (foodstand) keeps its MaeDiningScene below (its backdrop is the seventh artwork, MAE_E03), and coffee never reaches this renderer (its screen is its own, E08). The drawn rooms and every control below are untouched. */}
                 {biz.id === 'cleaning' && (<CleaningScene reduceMotion={reduceMotion} />)}
                 {biz.id === 'hauling' && (<HaulingArrivalScene reduceMotion={reduceMotion} />)}
-                {biz.id === 'barbershop' && (<BarbershopScene reduceMotion={reduceMotion} />)}
+                {biz.id === 'barbershop' && (<BarbershopScene reduceMotion={reduceMotion} cash={cash} hairStyle={hairStyle} onHaircut={buyHaircut} />)}
+                {/* BARBER1_E09_RENDER: the barbershop scene takes the player's cash (display and the picker's gate line), his current haircut style and the haircut handler (E05) for the haircut flow (E12-E14 in the scene); every other business's render is untouched. */}
                 {biz.id === 'cleaning' && (
                   <>
                       <View style={styles.bizBoard}>
@@ -24822,6 +25414,68 @@ const styles = StyleSheet.create({
   talkBubbleText: {
     color: '#ffffff',
     fontSize: 16,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+
+  /* BARBER1_E15_STYLES: the barbershop haircut's styles.
+   * talkTapFill is the interior people's tap target (the
+   * customer's walking twin and the barber, E10/E11): an
+   * absolute fill of its figure-box wrapper, transparent
+   * -- it paints nothing. The control block (E14) wears
+   * the shop's own colours: the deep green of the room's
+   * BARBER sign for the action buttons, the shelves'
+   * warm brown for the style chips, and a dark warm ink
+   * for the status lines on the panel's cream. New keys
+   * only; no existing style changes. */
+  talkTapFill: {
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    right: 0,
+    bottom: 0,
+  },
+
+  barber1Btn: {
+    marginTop: 8,
+    backgroundColor: '#2e5b34',
+    borderRadius: 10,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    alignItems: 'center',
+  },
+
+  barber1BtnText: {
+    color: '#ffffff',
+    fontSize: 14,
+    fontWeight: '800',
+  },
+
+  barber1Row: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    marginTop: 6,
+  },
+
+  barber1StyleBtn: {
+    backgroundColor: '#96795a',
+    borderRadius: 10,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    margin: 4,
+  },
+
+  barber1StyleText: {
+    color: '#ffffff',
+    fontSize: 14,
+    fontWeight: '700',
+  },
+
+  barber1Note: {
+    marginTop: 8,
+    color: '#4a3826',
+    fontSize: 14,
     fontWeight: '600',
     textAlign: 'center',
   },
